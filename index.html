@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knitting Detective</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="case-two.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 56 56" fill="none">
+          <circle cx="25" cy="25" r="18"/>
+          <path d="M 10 17 Q 26 17 37 35 M 8 24 Q 24 24 32 41 M 13 12 Q 30 12 42 29
+                   M 17 9 Q 21 24 39 32 M 24 7 Q 28 21 43 24 M 37 39 Q 44 45 48 39 Q 52 34 52 45"/>
+        </svg>
+      </div>
+      <div>
+        <p class="brand-caption">The Knitting Workshop</p>
+        <h1>Knitting Detective</h1>
+      </div>
+    </div>
+    <nav aria-label="Game navigation">
+      <button id="case-list" type="button">Case List</button>
+      <button id="open-guide" type="button">Stitch Guide</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="screen">
+      <p class="eyebrow">Workshop desk</p>
+      <h2 tabindex="-1">Case List</h2>
+      <p class="intro-copy">Investigate knitting mistakes and repair the fabric one step at a time.</p>
+      <article class="card case-card">
+        <div class="case-illustration" aria-hidden="true">
+          <svg viewBox="0 0 240 170" fill="none">
+            <defs>
+              <linearGradient id="ball-yarn" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#91a88a"/>
+                <stop offset="1" stop-color="#416b58"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="112" cy="145" rx="76" ry="9" fill="#3b5947" opacity=".13"/>
+            <path d="M 160 118 C 190 125 177 151 211 145 C 225 142 218 132 208 135"
+                  stroke="#a5684d" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="108" cy="81" r="55" fill="url(#ball-yarn)"/>
+            <g stroke="#bed0ae" stroke-width="4" stroke-linecap="round">
+              <path d="M 58 63 Q 108 58 146 116 M 54 75 Q 102 70 137 124
+                       M 55 88 Q 98 82 127 131 M 59 101 Q 92 96 115 135
+                       M 65 52 Q 118 49 153 104 M 76 39 Q 128 42 159 91"/>
+            </g>
+            <g stroke="#365b4c" stroke-width="4" stroke-linecap="round">
+              <path d="M 85 31 Q 94 75 148 108 M 98 27 Q 106 68 156 96
+                       M 112 27 Q 123 61 161 82 M 126 30 Q 138 56 161 67"/>
+            </g>
+            <path d="M 145 145 L 204 35 M 154 147 L 220 51" stroke="#795e48"
+                  stroke-width="5" stroke-linecap="round"/>
+            <circle cx="204" cy="35" r="5" fill="#795e48"/>
+            <circle cx="220" cy="51" r="5" fill="#795e48"/>
+          </svg>
+        </div>
+        <div class="case-card-copy">
+          <p class="eyebrow">Case 01</p>
+          <h3>The Damaged Swatch</h3>
+          <p>A knitter has brought in a swatch that needs your attention.</p>
+          <button id="start-case" class="primary" type="button">Start Case</button>
+        </div>
+      </article>
+      <article class="card case-card">
+        <div class="case-illustration" aria-hidden="true">
+          <svg viewBox="0 0 240 170" fill="none">
+            <path d="M 22 51 L 205 29 L 221 33 L 207 39 L 24 61 Z" fill="#ad8b60" stroke="#73573d" stroke-width="2"/>
+            <g stroke="#547f69" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 44 55 Q 33 34 45 33 Q 57 32 53 54 M 44 55 Q 45 82 57 95 Q 69 80 72 52"/>
+              <path d="M 78 51 Q 67 30 79 29 Q 91 28 87 50 M 78 51 Q 80 76 92 90 Q 104 75 106 48"/>
+              <path d="M 111 47 Q 100 26 112 25 Q 124 24 120 46 M 111 47 Q 113 73 125 86 Q 137 71 139 44"/>
+              <path d="M 148 43 Q 137 20 149 19 Q 161 18 157 41"/>
+            </g>
+            <path d="M 149 19 Q 170 9 182 19" stroke="#a86b3d" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 51 108 Q 59 119 67 108 M 86 103 Q 94 114 102 103
+                     M 119 99 Q 127 110 135 99" stroke="#547f69" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="case-card-copy">
+          <p class="eyebrow">Case 02</p>
+          <h3>The Unexpected Hole</h3>
+          <p>An extra loop has appeared in a knitter’s work. Investigate the pattern and stitch count.</p>
+          <button id="start-case-two" class="primary" type="button">Start Case</button>
+        </div>
+      </article>
+      <button id="learn-basics" type="button">Learn the Basics</button>
+    </section>
+
+    <section id="case-screen" class="screen" hidden>
+      <p class="eyebrow">Case 01</p>
+      <h2 tabindex="-1">The Damaged Swatch</h2>
+      <ol class="steps" aria-label="Case progress">
+        <li data-phase="inspect">Inspect</li>
+        <li data-phase="diagnose">Diagnose</li>
+        <li data-phase="repair">Repair</li>
+        <li data-phase="complete">Complete</li>
+      </ol>
+
+      <section id="inspect" class="phase" hidden>
+        <h3 tabindex="-1">Inspect the Evidence</h3>
+        <p>Select the numbered markers or evidence buttons in order.</p>
+        <div class="workspace">
+          <div>
+            <div class="art-wrap">
+              <div id="inspect-art" class="art"></div>
+              <button class="marker marker-one" data-clue="0" type="button" aria-label="Inspect fabric">1</button>
+              <button class="marker marker-two" data-clue="1" type="button" aria-label="Inspect loose loop">2</button>
+              <button class="marker marker-three" data-clue="2" type="button" aria-label="Inspect ladder">3</button>
+            </div>
+            <p class="caption">Simplified view of the damaged swatch</p>
+          </div>
+          <aside class="card">
+            <h4>Evidence</h4>
+            <p id="clue-progress">0 of 3 clues inspected</p>
+            <div class="stack">
+              <button data-clue="0" type="button">1. Compare fabric</button>
+              <button data-clue="1" type="button">2. Find loose loop</button>
+              <button data-clue="2" type="button">3. Inspect ladder</button>
+            </div>
+            <p id="clue-description" aria-live="polite">Select the first clue to begin.</p>
+            <div id="reference" hidden>
+              <p class="caption">Intended fabric</p>
+              <div id="reference-art" class="art"></div>
+            </div>
+          </aside>
+        </div>
+        <div class="actions">
+          <button data-hint type="button">Hint</button>
+          <button id="to-diagnosis" class="primary" type="button" disabled>Make a Diagnosis</button>
+        </div>
+      </section>
+
+      <section id="diagnose" class="phase" hidden>
+        <h3 tabindex="-1">Choose a Diagnosis</h3>
+        <p>Which mistake best explains the evidence?</p>
+        <div class="stack choices">
+          <button data-answer="dropped" type="button">Dropped stitch</button>
+          <button data-answer="extra" type="button">Extra stitch</button>
+          <button data-answer="texture" type="button">Knit or purl mismatch</button>
+        </div>
+        <p id="diagnosis-feedback" role="status"></p>
+        <div class="actions">
+          <button id="back-to-evidence" type="button">Review Evidence</button>
+          <button data-hint type="button">Hint</button>
+        </div>
+      </section>
+
+      <section id="repair" class="phase" hidden>
+        <div class="repair-heading">
+          <h3 tabindex="-1">Repair the Stitch</h3>
+          <button id="open-controls" type="button">Control Settings</button>
+        </div>
+        <p>Drag the hook to each target, or select the hook and target with the keyboard.</p>
+        <div id="repair-board" class="art-wrap repair-board">
+          <div id="repair-art" class="art"></div>
+          <svg id="repair-yarn" viewBox="0 0 520 290" aria-hidden="true" hidden>
+            <g id="held-loop">
+              <g class="loop-motion">
+                <path class="held-shadow" d="M 0 17 C -11 9 -19 -2 -13 -10 C -8 -17 8 -17 13 -10 C 19 -2 11 9 0 17"/>
+                <path class="held-thread" d="M 0 17 C -11 9 -19 -2 -13 -10 C -8 -17 8 -17 13 -10 C 19 -2 11 9 0 17"/>
+              </g>
+            </g>
+            <path id="pulled-strand-shadow" class="held-shadow" d=""/>
+            <path id="pulled-strand" class="held-thread" d=""/>
+          </svg>
+          <button id="repair-target" type="button" tabindex="-1" disabled aria-label="Repair target"></button>
+          <button id="hook" type="button" aria-label="Select crochet hook" aria-describedby="repair-instruction" title="Drag or select the crochet hook">
+            <svg viewBox="0 0 180 72" aria-hidden="true">
+              <defs>
+                <linearGradient id="hook-steel" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#eef2ef"/>
+                  <stop offset=".28" stop-color="#9eaeab"/>
+                  <stop offset=".5" stop-color="#f5f7ef"/>
+                  <stop offset=".78" stop-color="#879792"/>
+                  <stop offset="1" stop-color="#566963"/>
+                </linearGradient>
+                <linearGradient id="hook-handle" x1="0" y1="0" x2=".2" y2="1">
+                  <stop stop-color="#d29b68"/>
+                  <stop offset=".35" stop-color="#aa6c42"/>
+                  <stop offset=".75" stop-color="#805034"/>
+                  <stop offset="1" stop-color="#603b29"/>
+                </linearGradient>
+              </defs>
+              <path d="M 76 37 L 145 17 C 151 15 151 8 160 7
+                C 168 6 172 10 171 16 C 170 21 164 24 159 23
+                L 161 19 C 165 18 167 15 164 13
+                C 161 11 158 14 157 18 C 156 23 152 25 147 26
+                L 79 46 Z" fill="url(#hook-steel)" stroke="#667771" stroke-width="1.2"/>
+              <path d="M 85 39 L 146 21" stroke="#f7fbef" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+              <path d="M 10 49 Q 7 55 13 62 Q 16 66 23 64
+                L 76 48 Q 84 45 82 38 Q 80 31 73 32
+                L 20 42 Q 13 44 10 49 Z"
+                fill="url(#hook-handle)" stroke="#65412c" stroke-width="1.5"/>
+              <path d="M 19 49 Q 43 43 72 37 M 17 55 Q 43 49 68 42
+                M 25 60 Q 44 55 61 49"
+                fill="none" stroke="#edbb85" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+              <path d="M 32 47 Q 48 42 62 40 Q 67 40 68 43
+                Q 68 47 63 49 L 37 57 Q 32 58 30 54 Q 28 50 32 47 Z"
+                fill="#75462e" opacity=".45"/>
+            </svg>
+          </button>
+        </div>
+        <p id="repair-instruction"></p>
+        <p id="repair-progress" class="caption"></p>
+        <p id="reminder" class="reminder" hidden>Hints are available if you would like help. Select Hint to view one.</p>
+        <div class="actions">
+          <button data-hint type="button">Hint</button>
+          <button id="open-demo" type="button">Slow Repair Demo</button>
+        </div>
+        <section id="repair-demo" class="card repair-demo" aria-labelledby="demo-title" hidden>
+          <div class="demo-heading">
+            <h4 id="demo-title">Repair Close-up</h4>
+            <button id="close-demo" type="button">Close Close-up</button>
+          </div>
+          <svg viewBox="0 0 360 220" role="img" aria-label="Close-up of a hook drawing a strand through a dropped loop">
+            <defs>
+              <linearGradient id="demo-steel" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#f1f5ee"/><stop offset=".45" stop-color="#a7b5b1"/>
+                <stop offset="1" stop-color="#61736d"/>
+              </linearGradient>
+              <g id="demo-hook-shape">
+                <path d="M -144 26 L -20 3 Q -12 2 -9 -5 Q -4 -13 3 -9
+                  Q 11 -5 7 2 Q 4 8 -3 8 L -1 4 Q 5 0 1 -4
+                  Q -3 -7 -6 0 Q -9 9 -19 11 L -141 36 Z"
+                  fill="url(#demo-steel)" stroke="#5c7069" stroke-width="1.5"/>
+                <path d="M -142 24 L -97 16 Q -90 16 -88 23 Q -87 29 -94 32
+                  L -139 42 Q -148 44 -151 36 Q -153 28 -142 24 Z"
+                  fill="#9b6744" stroke="#63432f" stroke-width="2"/>
+              </g>
+            </defs>
+            <rect x="1" y="1" width="358" height="218" rx="10" class="demo-cloth"/>
+            <path class="demo-fabric" d="M 159 145 Q 160 164 185 182 Q 210 164 211 145
+              M 112 145 Q 114 164 139 182 Q 164 164 166 145
+              M 204 145 Q 206 164 231 182 Q 256 164 258 145"/>
+            <use id="demo-hook-back" href="#demo-hook-shape"/>
+            <path id="demo-strand-back" class="demo-yarn-shadow"/>
+            <path id="demo-strand" class="demo-yarn"/>
+            <g id="demo-old-loop">
+              <path class="demo-yarn-shadow" d="M 185 174 C 151 154 150 117 185 113
+                C 220 117 219 154 185 174"/>
+              <path class="demo-yarn" d="M 185 174 C 151 154 150 117 185 113
+                C 220 117 219 154 185 174"/>
+            </g>
+            <path id="demo-strand-front" class="demo-yarn"/>
+            <use id="demo-hook-front" href="#demo-hook-shape"/>
+            <g id="demo-new-loop">
+              <path class="demo-yarn-shadow" d="M 159 145 Q 160 164 185 182 Q 210 164 211 145"/>
+              <path class="demo-yarn" d="M 159 145 Q 160 164 185 182 Q 210 164 211 145"/>
+            </g>
+          </svg>
+          <p id="demo-caption" aria-live="polite"></p>
+          <div class="actions">
+            <button id="demo-pause" type="button">Pause</button>
+            <button id="demo-replay" type="button">Replay Move Slowly</button>
+          </div>
+        </section>
+        <p id="repair-status" class="sr-only" role="status"></p>
+      </section>
+
+      <section id="complete" class="phase" hidden>
+        <h3 tabindex="-1">Case Closed</h3>
+        <div class="workspace">
+          <div class="card">
+            <h4>Original</h4>
+            <div id="original-art" class="art"></div>
+          </div>
+          <div class="card">
+            <h4>Repaired</h4>
+            <div id="finished-art" class="art"></div>
+          </div>
+        </div>
+        <p>A loop slipped off the needle and unraveled down the fabric. You rebuilt the column from the bottom up.</p>
+        <div class="actions">
+          <button id="replay" type="button">Replay Case</button>
+          <button id="finish-list" type="button">Choose Another Case</button>
+        </div>
+      </section>
+
+      <aside id="hint-panel" class="card hint-panel" hidden>
+        <h3>Case Hint</h3>
+        <p id="hint-text" aria-live="polite"></p>
+        <div class="actions">
+          <button id="next-hint" type="button">More Help</button>
+          <button id="close-hint" type="button">Close Hint</button>
+        </div>
+      </aside>
+    </section>
+    <section id="case-two" class="screen" hidden>
+      <p class="eyebrow">Case 02</p>
+      <h2>The Unexpected Hole</h2>
+      <ol class="steps" aria-label="Case progress">
+        <li data-yo-phase="inspect">Inspect</li>
+        <li data-yo-phase="diagnose">Diagnose</li>
+        <li data-yo-phase="repair">Repair</li>
+        <li data-yo-phase="complete">Complete</li>
+      </ol>
+      <div class="workspace">
+        <div>
+          <div id="yo-board" class="art-wrap">
+            <div id="yo-art" class="art"></div>
+            <div id="yo-choices" hidden></div>
+            <button id="yo-slide" type="button" aria-label="Drag selected extra loop" hidden></button>
+            <span id="yo-drop" aria-hidden="true" hidden></span>
+          </div>
+          <p id="yo-count" class="caption"></p>
+        </div>
+        <div class="card">
+          <section data-yo-panel="inspect">
+            <h3 tabindex="-1">Inspect the Evidence</h3>
+            <div class="stack">
+              <button data-yo-clue="0" type="button">1. Count stitches</button>
+              <button data-yo-clue="1" type="button" disabled>2. Read the pattern</button>
+              <button data-yo-clue="2" type="button" disabled>3. Inspect the gap</button>
+            </div>
+            <p id="yo-clue-text" role="status">Start by counting the loops on the needles.</p>
+            <button id="yo-diagnose" class="primary" type="button" disabled>Make a Diagnosis</button>
+          </section>
+          <section data-yo-panel="diagnose" hidden>
+            <h3 tabindex="-1">Choose a Diagnosis</h3>
+            <div class="stack">
+              <button data-yo-answer="accidental" type="button">Accidental yarn over</button>
+              <button data-yo-answer="dropped" type="button">Dropped stitch</button>
+              <button data-yo-answer="planned" type="button">Intentional yarn over</button>
+            </div>
+          </section>
+          <section data-yo-panel="repair" hidden>
+            <h3 tabindex="-1">Repair the Extra Loop</h3>
+            <p id="yo-instruction"></p>
+            <button id="yo-slide-button" class="primary" type="button" hidden>Slide Selected Loop Off</button>
+            <div id="yo-ease" class="stack" hidden>
+              <button data-ease="left" type="button">Ease Slack Left</button>
+              <button data-ease="right" type="button">Ease Slack Right</button>
+            </div>
+            <button id="yo-finish" class="primary" type="button" hidden>Finish Repair</button>
+          </section>
+          <section data-yo-panel="complete" hidden>
+            <h3 tabindex="-1">Case Closed</h3>
+            <p>The count is back to 8. Moving the working yarn between the needles when switching stitches can prevent an accidental wrap.</p>
+            <details>
+              <summary>What if the extra loop was already knitted?</summary>
+              <p>Undo stitches back to the yarn over, remove the extra loop, and knit the correct stitches again.</p>
+              <svg class="yo-repair-map" viewBox="0 0 300 72" role="img" aria-label="Three stages: undo to the error, remove the wrap, then reknit">
+                <g class="yo-map-needle">
+                  <path d="M 5 23 H 84 M 109 23 H 188 M 213 23 H 292"/>
+                </g>
+                <g class="yo-map-yarn">
+                  <path d="M 22 22 Q 14 3 25 5 Q 36 5 30 22 M 43 22 Q 35 3 46 5 Q 57 5 51 22
+                           M 62 22 Q 54 3 65 5 Q 76 5 70 22"/>
+                  <path d="M 127 22 Q 119 3 130 5 Q 141 5 135 22
+                           M 149 36 Q 139 23 150 14 Q 161 23 149 36"/>
+                  <path d="M 232 22 Q 224 3 235 5 Q 246 5 240 22 M 254 22 Q 246 3 257 5 Q 268 5 262 22
+                           M 231 30 L 236 43 L 241 30 M 253 30 L 258 43 L 263 30"/>
+                </g>
+                <g class="yo-map-label">
+                  <text x="45" y="64">Undo</text>
+                  <text x="150" y="64">Remove wrap</text>
+                  <text x="255" y="64">Reknit</text>
+                </g>
+              </svg>
+              <ol><li>Undo to the error.</li><li>Remove the unworked wrap.</li><li>Reknit the row.</li></ol>
+            </details>
+            <div class="actions">
+              <button id="yo-replay" type="button">Replay Case</button>
+              <button id="yo-home" type="button">Case List</button>
+            </div>
+          </section>
+          <p id="yo-feedback" role="status"></p>
+          <p id="yo-reminder" class="reminder" hidden>Hints are available if you would like help.</p>
+          <button id="yo-hint" type="button">Hint</button>
+          <p id="yo-hint-text" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="control-guide" aria-labelledby="control-title">
+    <h2 id="control-title">Control Settings</h2>
+    <h3>Mouse or touch</h3>
+    <ol>
+      <li>Drag the hook tip into the loose loop and release.</li>
+      <li>Move the hook to the lowest strand and release to catch it.</li>
+      <li>Drag the strand through the held loop.</li>
+      <li>Repeat upward, then return the loop to the needle.</li>
+    </ol>
+    <h3>Keyboard</h3>
+    <p>Use Tab or Shift+Tab to focus the hook. Press Enter or Space to select it, then select the focused target. Repeat for each catch and pull.</p>
+    <p>Press Esc or choose Back to Game to close this panel.</p>
+    <button id="close-controls" class="primary" type="button">Back to Game</button>
+  </dialog>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Stitch Guide</h2>
+    <p id="guide-count" class="caption"></p>
+    <section class="guide-page">
+      <h3>What is a stitch?</h3>
+      <figure class="guide-figure">
+        <svg viewBox="0 0 320 118" role="img" aria-label="A knitted swatch with one connected stitch highlighted">
+          <defs>
+            <pattern id="guide-intro-knit" width="32" height="27" patternUnits="userSpaceOnUse">
+              <path class="guide-thread-shadow" d="M 4 2 Q 5 15 16 25 Q 27 15 28 2"/>
+              <path class="guide-thread" d="M 4 2 Q 5 15 16 25 Q 27 15 28 2"/>
+              <path class="guide-thread-light" d="M 4 2 Q 5 15 16 25 Q 27 15 28 2"/>
+            </pattern>
+          </defs>
+          <rect x="4" y="4" width="312" height="110" rx="8" class="guide-cloth"/>
+          <rect x="8" y="6" width="304" height="106" rx="7" fill="url(#guide-intro-knit)"/>
+          <circle cx="176" cy="67.5" r="19" class="guide-stitch-highlight"/>
+        </svg>
+        <figcaption class="guide-figure-caption">One stitch highlighted</figcaption>
+      </figure>
+      <p>A stitch is a loop of yarn connected to other loops. A dropped stitch is a loop that has slipped off the needle.</p>
+    </section>
+    <section class="guide-page" hidden>
+      <h3>Knit and purl</h3>
+      <figure class="guide-figure">
+        <svg viewBox="0 0 320 118" role="img" aria-label="Close views of knit stitches and purl bumps">
+          <defs>
+            <pattern id="guide-detail-knit" width="32" height="27" patternUnits="userSpaceOnUse">
+              <path class="guide-thread-shadow" d="M 4 2 Q 5 15 16 25 Q 27 15 28 2"/>
+              <path class="guide-thread" d="M 4 2 Q 5 15 16 25 Q 27 15 28 2"/>
+              <path class="guide-thread-light" d="M 4 2 Q 5 15 16 25 Q 27 15 28 2"/>
+            </pattern>
+            <pattern id="guide-detail-purl" width="32" height="27" patternUnits="userSpaceOnUse">
+              <path class="guide-thread-shadow" d="M 3 15 Q 9 6 16 14 Q 23 22 29 12"/>
+              <path class="guide-thread" d="M 3 15 Q 9 6 16 14 Q 23 22 29 12"/>
+              <path class="guide-thread-light" d="M 3 15 Q 9 6 16 14 Q 23 22 29 12"/>
+            </pattern>
+          </defs>
+          <rect x="4" y="4" width="148" height="110" rx="8" class="guide-cloth"/>
+          <rect x="168" y="4" width="148" height="110" rx="8" class="guide-cloth"/>
+          <rect x="6" y="6" width="144" height="106" rx="7" fill="url(#guide-detail-knit)"/>
+          <rect x="170" y="6" width="144" height="106" rx="7" fill="url(#guide-detail-purl)"/>
+        </svg>
+        <figcaption class="guide-labels"><span>Knit stitch</span><span>Purl stitch</span></figcaption>
+      </figure>
+      <p>A knit stitch often looks like a V. A purl stitch often looks like a bump.</p>
+    </section>
+    <section class="guide-page" hidden>
+      <h3>Right side and wrong side</h3>
+      <figure class="guide-figure">
+        <svg viewBox="0 0 320 118" role="img" aria-label="Two swatches showing columns of knit stitches and rows of purl bumps">
+          <defs>
+            <pattern id="guide-knit" width="24" height="22" patternUnits="userSpaceOnUse">
+              <path class="guide-thread-shadow" d="M 3 2 Q 4 12 12 20 Q 20 12 21 2"/>
+              <path class="guide-thread" d="M 3 2 Q 4 12 12 20 Q 20 12 21 2"/>
+              <path class="guide-thread-light" d="M 3 2 Q 4 12 12 20 Q 20 12 21 2"/>
+            </pattern>
+            <pattern id="guide-purl" width="24" height="22" patternUnits="userSpaceOnUse">
+              <path class="guide-thread-shadow" d="M 2 12 Q 7 5 12 11 Q 17 17 22 10"/>
+              <path class="guide-thread" d="M 2 12 Q 7 5 12 11 Q 17 17 22 10"/>
+              <path class="guide-thread-light" d="M 2 12 Q 7 5 12 11 Q 17 17 22 10"/>
+            </pattern>
+          </defs>
+          <rect x="4" y="4" width="148" height="110" rx="8" class="guide-cloth"/>
+          <rect x="168" y="4" width="148" height="110" rx="8" class="guide-cloth"/>
+          <rect x="6" y="6" width="144" height="106" rx="7" fill="url(#guide-knit)"/>
+          <rect x="170" y="6" width="144" height="106" rx="7" fill="url(#guide-purl)"/>
+        </svg>
+        <figcaption class="guide-labels"><span>Right side</span><span>Wrong side</span></figcaption>
+      </figure>
+      <p>Knit and purl stitches are opposites. When the fabric is flipped over, a knit stitch will look like a purl stitch and vice versa. Oftentimes, the front of a piece or the 'right side' will be made up of knit stitches and the back of the piece or the 'wrong side' will be made up of purl stitches.</p>
+    </section>
+    <section class="guide-page" hidden>
+      <h3>Ribbing</h3>
+      <figure class="guide-figure">
+        <svg viewBox="0 0 320 118" role="img" aria-label="Ribbing swatch with alternating columns of knit stitches and purl bumps">
+          <defs>
+            <pattern id="guide-rib" width="80" height="22" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="40" height="22" fill="#c8d6be"/>
+              <rect x="40" y="0" width="40" height="22" fill="#a6b89d"/>
+              <path class="guide-thread-shadow" d="M 2 2 Q 3 12 10 20 Q 17 12 18 2 M 22 2 Q 23 12 30 20 Q 37 12 38 2
+                M 42 12 Q 47 5 52 11 Q 57 17 62 10 M 62 12 Q 67 5 72 11 Q 76 16 79 10"/>
+              <path class="guide-thread" d="M 2 2 Q 3 12 10 20 Q 17 12 18 2 M 22 2 Q 23 12 30 20 Q 37 12 38 2
+                M 42 12 Q 47 5 52 11 Q 57 17 62 10 M 62 12 Q 67 5 72 11 Q 76 16 79 10"/>
+              <path class="guide-thread-light" d="M 2 2 Q 3 12 10 20 Q 17 12 18 2 M 22 2 Q 23 12 30 20 Q 37 12 38 2
+                M 42 12 Q 47 5 52 11 Q 57 17 62 10 M 62 12 Q 67 5 72 11 Q 76 16 79 10"/>
+            </pattern>
+          </defs>
+          <rect x="4" y="4" width="312" height="110" rx="8" class="guide-cloth"/>
+          <rect x="8" y="6" width="304" height="106" rx="7" fill="url(#guide-rib)"/>
+        </svg>
+      </figure>
+      <p>Sometimes, however, people will intentionally mix up purl and knit stitches to create an interesting design, like ribbing.</p>
+    </section>
+    <div class="actions">
+      <button id="guide-back" type="button">Back</button>
+      <button id="guide-next" type="button">Next</button>
+      <button id="close-guide" type="button">Close Guide</button>
+    </div>
+  </dialog>
+</body>
+</html>
