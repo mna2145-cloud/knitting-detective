@@ -60,6 +60,17 @@ let guidePage = 0;
 
 const byId = (id) => document.getElementById(id);
 const all = (selector) => Array.from(document.querySelectorAll(selector));
+
+// Keep the notebook in sync with the clues the player has inspected.
+function renderNotebook(id, inspected, entries) {
+  const notebook = byId(id);
+  notebook.replaceChildren();
+  inspected.forEach((index) => {
+    const note = document.createElement("li");
+    note.textContent = entries[index];
+    notebook.appendChild(note);
+  });
+}
 const phases = ["inspect", "diagnose", "repair", "complete"];
 
 // Each SVG gets its own gradient IDs, including the small reference swatch.
@@ -230,6 +241,8 @@ function renderInspection() {
   byId("clue-description").textContent = state.selectedClue < 0
     ? "Select the first clue to begin."
     : clues[state.selectedClue];
+  byId("clue-description").classList.toggle("sr-only", state.selectedClue >= 0);
+  renderNotebook("case-notes", state.inspected, clues);
   all("[data-clue]").forEach((button) => {
     const index = Number(button.dataset.clue);
     button.disabled = index > state.inspected.length;

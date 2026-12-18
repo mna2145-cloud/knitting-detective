@@ -31,7 +31,7 @@
 
   <main>
     <section id="home" class="screen">
-      <p class="eyebrow">Workshop desk</p>
+      <p class="eyebrow">Detective’s desk</p>
       <h2 tabindex="-1">Case List</h2>
       <p class="intro-copy">Investigate knitting mistakes and repair the fabric one step at a time.</p>
       <article class="card case-card">
@@ -98,10 +98,10 @@
       <p class="eyebrow">Case 01</p>
       <h2 tabindex="-1">The Damaged Swatch</h2>
       <ol class="steps" aria-label="Case progress">
-        <li data-phase="inspect">Inspect</li>
-        <li data-phase="diagnose">Diagnose</li>
-        <li data-phase="repair">Repair</li>
-        <li data-phase="complete">Complete</li>
+        <li data-phase="inspect">Examine Evidence</li>
+        <li data-phase="diagnose">Identify the Mistake</li>
+        <li data-phase="repair">Restore the Stitch</li>
+        <li data-phase="complete">Case Solved</li>
       </ol>
 
       <section id="inspect" class="phase" hidden>
@@ -118,7 +118,7 @@
             <p class="caption">Simplified view of the damaged swatch</p>
           </div>
           <aside class="card">
-            <h4>Evidence</h4>
+            <h4>Detective’s Notebook</h4>
             <p id="clue-progress">0 of 3 clues inspected</p>
             <div class="stack">
               <button data-clue="0" type="button">1. Compare fabric</button>
@@ -126,6 +126,7 @@
               <button data-clue="2" type="button">3. Inspect ladder</button>
             </div>
             <p id="clue-description" aria-live="polite">Select the first clue to begin.</p>
+            <ol id="case-notes" class="notebook-entries" aria-label="Collected evidence"></ol>
             <div id="reference" hidden>
               <p class="caption">Intended fabric</p>
               <div id="reference-art" class="art"></div>
@@ -134,12 +135,12 @@
         </div>
         <div class="actions">
           <button data-hint type="button">Hint</button>
-          <button id="to-diagnosis" class="primary" type="button" disabled>Make a Diagnosis</button>
+          <button id="to-diagnosis" class="primary" type="button" disabled>Identify the Mistake</button>
         </div>
       </section>
 
       <section id="diagnose" class="phase" hidden>
-        <h3 tabindex="-1">Choose a Diagnosis</h3>
+        <h3 tabindex="-1">Identify the Mistake</h3>
         <p>Which mistake best explains the evidence?</p>
         <div class="stack choices">
           <button data-answer="dropped" type="button">Dropped stitch</button>
@@ -155,7 +156,7 @@
 
       <section id="repair" class="phase" hidden>
         <div class="repair-heading">
-          <h3 tabindex="-1">Repair the Stitch</h3>
+          <h3 tabindex="-1">Restore the Stitch</h3>
           <button id="open-controls" type="button">Control Settings</button>
         </div>
         <p>Drag the hook to each target, or select the hook and target with the keyboard.</p>
@@ -266,6 +267,7 @@
       </section>
 
       <section id="complete" class="phase" hidden>
+        <div class="solved-stamp" aria-hidden="true">Case Solved</div>
         <h3 tabindex="-1">Case Closed</h3>
         <div class="workspace">
           <div class="card">
@@ -297,10 +299,10 @@
       <p class="eyebrow">Case 02</p>
       <h2>The Unexpected Hole</h2>
       <ol class="steps" aria-label="Case progress">
-        <li data-yo-phase="inspect">Inspect</li>
-        <li data-yo-phase="diagnose">Diagnose</li>
-        <li data-yo-phase="repair">Repair</li>
-        <li data-yo-phase="complete">Complete</li>
+        <li data-yo-phase="inspect">Examine Evidence</li>
+        <li data-yo-phase="diagnose">Identify the Mistake</li>
+        <li data-yo-phase="repair">Restore the Stitch</li>
+        <li data-yo-phase="complete">Case Solved</li>
       </ol>
       <div class="workspace">
         <div>
@@ -314,17 +316,18 @@
         </div>
         <div class="card">
           <section data-yo-panel="inspect">
-            <h3 tabindex="-1">Inspect the Evidence</h3>
+            <h3 tabindex="-1">Detective’s Notebook</h3>
             <div class="stack">
               <button data-yo-clue="0" type="button">1. Count stitches</button>
               <button data-yo-clue="1" type="button" disabled>2. Read the pattern</button>
               <button data-yo-clue="2" type="button" disabled>3. Inspect the gap</button>
             </div>
             <p id="yo-clue-text" role="status">Start by counting the loops on the needles.</p>
-            <button id="yo-diagnose" class="primary" type="button" disabled>Make a Diagnosis</button>
+            <ol id="yo-notes" class="notebook-entries" aria-label="Collected evidence"></ol>
+            <button id="yo-diagnose" class="primary" type="button" disabled>Identify the Mistake</button>
           </section>
           <section data-yo-panel="diagnose" hidden>
-            <h3 tabindex="-1">Choose a Diagnosis</h3>
+            <h3 tabindex="-1">Identify the Mistake</h3>
             <div class="stack">
               <button data-yo-answer="accidental" type="button">Accidental yarn over</button>
               <button data-yo-answer="dropped" type="button">Dropped stitch</button>
@@ -332,7 +335,7 @@
             </div>
           </section>
           <section data-yo-panel="repair" hidden>
-            <h3 tabindex="-1">Repair the Extra Loop</h3>
+            <h3 tabindex="-1">Restore the Stitch</h3>
             <p id="yo-instruction"></p>
             <button id="yo-slide-button" class="primary" type="button" hidden>Slide Selected Loop Off</button>
             <div id="yo-ease" class="stack" hidden>
@@ -342,6 +345,7 @@
             <button id="yo-finish" class="primary" type="button" hidden>Finish Repair</button>
           </section>
           <section data-yo-panel="complete" hidden>
+            <div class="solved-stamp" aria-hidden="true">Case Solved</div>
             <h3 tabindex="-1">Case Closed</h3>
             <p>The count is back to 8. Moving the working yarn between the needles when switching stitches can prevent an accidental wrap.</p>
             <details>

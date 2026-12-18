@@ -112,6 +112,8 @@ function renderYo() {
   byId("yo-clue-text").textContent = yoState.seen.length
     ? yoClues[yoState.seen[yoState.seen.length - 1]]
     : "Start by counting the loops on the needles.";
+  byId("yo-clue-text").classList.toggle("sr-only", yoState.seen.length > 0);
+  renderNotebook("yo-notes", yoState.seen, yoClues);
   byId("yo-diagnose").disabled = yoState.seen.length !== yoClues.length;
 
   const repairing = yoState.phase === "repair";

@@ -170,6 +170,78 @@ nav, .actions {
 .case-illustration svg { width: min(100%, 260px); height: auto; }
 .case-card-copy p:not(.eyebrow) { color: var(--muted); }
 
+/* Manila case folders and the detective's collected notes. */
+.case-card {
+  position: relative;
+  margin-top: 2.4rem;
+  background: linear-gradient(135deg, #fff7e3, #f3e2be);
+  border: 1px solid #bd9c67;
+  border-radius: 4px 13px 13px 13px;
+  box-shadow: 0 4px 0 -1px #d6be92, var(--shadow);
+}
+.case-card::before {
+  content: "Case file";
+  position: absolute;
+  bottom: 100%;
+  left: -1px;
+  padding: 0.18rem 1.1rem;
+  border: 1px solid #bd9c67;
+  border-bottom: 0;
+  border-radius: 9px 12px 0 0;
+  background: #f3e2be;
+  color: #765633;
+  font-size: 0.68rem;
+  font-weight: bold;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.notebook-entries {
+  padding: 0;
+  margin: 0.8rem 0 1rem;
+  list-style: none;
+  counter-reset: note;
+  background: #fff5d9;
+  border: 1px solid #d9c59e;
+  border-left: 4px solid #b78058;
+  border-radius: 4px 9px 9px 4px;
+}
+.notebook-entries:empty { display: none; }
+.notebook-entries li {
+  counter-increment: note;
+  padding: 0.7rem 0.8rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.94rem;
+}
+.notebook-entries li + li { border-top: 1px dashed #cfbb95; }
+.notebook-entries li::before {
+  content: "Note " counter(note) " · ";
+  color: #865631;
+  font-family: Arial, sans-serif;
+  font-size: 0.76rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.solved-stamp {
+  display: inline-block;
+  margin: 0.2rem 0 1rem;
+  padding: 0.25rem 0.8rem;
+  border: 3px double #397052;
+  border-radius: 4px;
+  color: #397052;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+  animation: stamp-in 260ms ease-out;
+}
+@keyframes stamp-in {
+  from { opacity: 0; transform: rotate(-5deg) scale(1.2); }
+  to { opacity: 1; transform: rotate(-5deg) scale(1); }
+}
+
 .steps {
   display: flex;
   flex-wrap: wrap;
