@@ -7,7 +7,9 @@
   <link rel="stylesheet" href="style.css">
   <script src="game-ui.js" defer></script>
   <script src="knit-art.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="repair-demo.js" defer></script>
+  <script src="stitch-guide.js" defer></script>
+  <script src="case-one.js" defer></script>
   <script src="case-two.js" defer></script>
   <script src="case-three.js" defer></script>
   <script src="case-four.js" defer></script>
@@ -417,9 +419,9 @@
             </div>
           </section>
           <p id="yo-feedback" role="status" class="feedback-message"></p>
-          <div id="two-help" class="case-help"></div>
         </div>
       </div>
+      <div id="two-help" class="case-help"></div>
       <div id="yo-evidence-actions" class="actions">
         <button id="yo-diagnose" class="primary" type="button" disabled>Identify the Mistake</button>
       </div>
@@ -446,7 +448,7 @@
         <div>
           <div id="three-board" class="swatch-board">
             <div id="three-art" class="art"></div>
-            <div id="three-targets" class="three-targets"></div>
+            <div id="three-targets" class="stitch-targets"></div>
             <button id="three-drop-target" class="column-target" type="button" tabindex="-1" aria-label="Place hook at the highlighted target" hidden></button>
             <svg id="three-drag-yarn" class="column-yarn" viewBox="0 0 520 290" aria-hidden="true" hidden><path d=""/></svg>
             <div id="three-hook-control" class="column-hook" role="button" tabindex="0" aria-label="Select crochet hook" aria-pressed="false" hidden data-crochet-hook>
@@ -489,9 +491,9 @@
             <div class="actions"><button id="three-replay" type="button">Replay Case</button> <button id="three-home" type="button">Choose Another Case</button></div>
           </section>
           <p id="three-feedback" role="status" class="feedback-message"></p>
-          <div id="three-help" class="case-help"></div>
         </div>
       </div>
+      <div id="three-help" class="case-help"></div>
       <div id="three-evidence-actions" class="actions">
         <button id="three-diagnose" class="primary" type="button" disabled>Identify the Mistake</button>
       </div>
@@ -518,7 +520,7 @@
         <div>
           <div id="four-board" class="swatch-board">
             <div id="four-art" class="art"></div>
-            <div id="four-targets" class="three-targets"></div>
+            <div id="four-targets" class="stitch-targets"></div>
             <button id="four-drop-target" class="column-target" type="button" tabindex="-1" aria-label="Place hook at the highlighted target" hidden></button>
             <svg id="four-drag-yarn" class="column-yarn" viewBox="0 0 520 290" aria-hidden="true" hidden><path d=""/></svg>
             <div id="four-hook" class="column-hook" role="button" tabindex="0" aria-label="Select crochet hook" aria-pressed="false" hidden data-crochet-hook>
@@ -567,7 +569,6 @@
             <div class="actions"><button id="four-replay" type="button">Replay Case</button> <button id="four-home" type="button">Choose Another Case</button></div>
           </section>
           <p id="four-feedback" role="status" class="feedback-message"></p>
-          <div id="four-help" class="case-help"></div>
           <section id="four-chart" class="seed-chart" aria-label="Seed stitch chart" hidden>
             <h4>Seed Stitch Chart</h4>
             <p class="caption">Front view · V = knit appearance, • = purl appearance. Rows count upward from the bottom.</p>
@@ -575,6 +576,7 @@
           </section>
         </div>
       </div>
+      <div id="four-help" class="case-help"></div>
       <div id="four-evidence-actions" class="actions">
         <button id="four-diagnose" class="primary" type="button" disabled>Identify the Mistake</button>
       </div>
