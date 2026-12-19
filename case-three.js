@@ -1,7 +1,6 @@
 // Case 03 uses a consistent front view. Rows are indexed from the needle down.
 const threeError = { row: 2, column: 3 };
 const threeX = (column) => 53 + column * 69;
-const threeY = (row) => 48 + row * 46;
 
 function newThreeState() {
   return { started: false, phase: "inspect", located: false, repair: "secure", released: 0, rebuilt: 0, orientation: null };
@@ -20,7 +19,7 @@ function drawThreeSwatch(container, reference = false) {
   for (let row = 0; row < 5; row++) {
     for (let column = 0; column < 7; column++) {
       const x = threeX(column);
-      const y = threeY(row);
+      const y = columnRowY(row);
       const affected = !reference && column === threeError.column;
       const released = affected && row < threeState.released;
       const rebuilt = affected && threeState.rebuilt > 0 && row >= 3 - threeState.rebuilt && row <= 2;
@@ -32,8 +31,8 @@ function drawThreeSwatch(container, reference = false) {
   const holding = !reference && threeState.phase === "repair"
     && ["release", "catch", "pull", "return"].includes(threeState.repair);
   if (holding) {
-    const y = threeY(threeState.released - threeState.rebuilt) - 8;
-    fabric += '<g class="three-held"><g class="loop-motion">' + yarnCord(`M 260 ${y + 15} Q 244 ${y - 3} 251 ${y - 12} Q 260 ${y - 20} 269 ${y - 12} Q 276 ${y - 3} 260 ${y + 15}`) + '</g></g>';
+    const y = columnRowY(threeState.released - threeState.rebuilt) - 8;
+    fabric += drawColumnHeldLoop(y);
   }
   let loops = "";
   for (let column = 0; column < 7; column++) {
@@ -49,7 +48,7 @@ function drawThreeSwatch(container, reference = false) {
 
 function renderThree() {
   setRepairLayout("case-three", threeState.phase);
-  setDiagnosisLayout("case-three", threeState.phase, "three-diagnosis-heading", "three-help");
+  setDiagnosisHeading("three-diagnosis-heading", threeState.phase);
   updateCaseBack("three-back", threeState.phase);
   renderCaseProgress("case-three", "three-phase", threeState.phase);
   casePhases.forEach((phase) => {
@@ -68,13 +67,13 @@ function renderThree() {
       for (let column = 0; column < 7; column++) {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "three-target";
+        button.className = "stitch-target";
         const selected = threeState.located && row === threeError.row && column === threeError.column;
         button.classList.toggle("selected", selected);
         button.setAttribute("aria-pressed", String(selected));
         button.disabled = threeState.located;
-        button.style.left = (threeX(column) / 520 * 100) + "%";
-        button.style.top = (threeY(row) / 290 * 100) + "%";
+        button.style.left = (threeX(column) / boardWidth * 100) + "%";
+        button.style.top = (columnRowY(row) / boardHeight * 100) + "%";
         button.setAttribute("aria-label", `Select stitch, row ${row + 1} from needle, column ${column + 1}`);
         button.addEventListener("click", () => {
           if (row === threeError.row && column === threeError.column) {
@@ -166,44 +165,35 @@ all("[data-orientation]").forEach((button) => button.addEventListener("click", (
 // Coordinates use the same 520 × 290 viewBox as the swatch.
 function threeHookHome() {
   if (threeState.repair === "secure") return { x: 405, y: 242 };
-  if (threeState.repair === "pull") return { x: 260, y: threeY(2 - threeState.rebuilt) + 8 };
-  return { x: 260, y: threeY(threeState.released - threeState.rebuilt) - 8 };
+  if (threeState.repair === "pull") return { x: boardCenterX, y: columnRowY(2 - threeState.rebuilt) + 8 };
+  return { x: boardCenterX, y: columnRowY(threeState.released - threeState.rebuilt) - 8 };
 }
 
 function threeDropPoint() {
   switch (threeState.repair) {
-    case "secure": return { x: 260, y: 22 };
+    case "secure": return { x: boardCenterX, y: 22 };
     case "return": return { x: 310, y: 22 };
-    case "release": return { x: 260, y: threeY(threeState.released + 1) - 8 };
-    case "catch": return { x: 260, y: threeY(2 - threeState.rebuilt) + 8 };
-    case "pull": return { x: 260, y: threeY(3 - threeState.rebuilt) - 8 };
+    case "release": return { x: boardCenterX, y: columnRowY(threeState.released + 1) - 8 };
+    case "catch": return { x: boardCenterX, y: columnRowY(2 - threeState.rebuilt) + 8 };
+    case "pull": return { x: boardCenterX, y: columnRowY(3 - threeState.rebuilt) - 8 };
     default: return null;
   }
 }
 
 function drawThreeDragYarn(point) {
-  const yarn = byId("three-drag-yarn");
-  const hidden = threeState.repair !== "pull" || threeState.phase !== "repair";
-  yarn.toggleAttribute("hidden", hidden);
-  if (hidden) return;
-  const y = threeY(2 - threeState.rebuilt) + 8;
-  yarn.querySelector("path").setAttribute("d", `M 239 ${y} Q 250 ${y - 8} ${point.x} ${point.y} Q 270 ${y - 8} 281 ${y}`);
+  const strandY = threeState.phase === "repair" && threeState.repair === "pull"
+    ? columnRowY(2 - threeState.rebuilt) + 8 : null;
+  drawColumnDragYarn("three-drag-yarn", point, strandY);
 }
 
 function renderThreeHook() {
-  const hook = byId("three-hook-control");
-  const target = byId("three-drop-target");
-  const visible = threeState.phase === "repair";
-  hook.hidden = !visible;
-  target.hidden = !visible;
-  byId("three-drag-yarn").setAttribute("hidden", "");
-  if (!visible) return;
-  const home = threeHookHome();
-  placeBoardPoint(hook, home);
-  placeBoardPoint(target, threeDropPoint());
-  hook.classList.toggle("three-hook-ready", threeState.repair !== "secure");
-  hook.classList.toggle("three-hook-waiting", threeState.repair === "catch" && !threeState.orientation);
-  drawThreeDragYarn(home);
+  renderColumnHook({
+    hook: byId("three-hook-control"), target: byId("three-drop-target"),
+    yarn: byId("three-drag-yarn"), visible: threeState.phase === "repair",
+    homePoint: threeHookHome, targetPoint: threeDropPoint, preview: drawThreeDragYarn,
+    ready: threeState.repair !== "secure",
+    waiting: threeState.repair === "catch" && !threeState.orientation
+  });
 }
 
 function advanceThreeDrag() {
@@ -236,13 +226,12 @@ function advanceThreeDrag() {
   }
   threeHelp.reset(threeState.phase);
   renderThree();
-  settleHeldLoop(".three-held .loop-motion", previousPoint, threeHookHome());
-  if (pulled) playRepairDemo(firstPull ? 4400 : 1900, "three-repair-panel");
+  settleHeldLoop(".column-held .loop-motion", previousPoint, threeHookHome());
+  if (pulled) playRepairDemo(firstPull ? repairDemoSlowDuration : repairDemoFastDuration, "three-repair-panel");
 }
 
 // Hints are specific to this case; the help controls are shared.
 function threeHints(phase) {
-  if (phase === "inspect") return ["Compare the swatch with the smooth V shapes.", "Look for one bump among the Vs."];
   if (phase === "diagnose") return ["Compare the stitch count with the intended fabric.", "Look at how the unusual stitch differs in texture from its neighbors."];
   if (phase !== "repair") return [];
   if (threeState.repair === "secure") return ["Secure the live loop first.", "Place the hook tip on the loop at the needle."];
@@ -254,11 +243,11 @@ function threeHints(phase) {
 const threeControls = attachHookControls({
   hook: byId("three-hook-control"), target: byId("three-drop-target"),
   board: byId("three-board"), art: byId("three-art"),
-  homePoint: threeHookHome, targetPoint: threeDropPoint, placeHook: placeBoardPoint,
+  homePoint: threeHookHome, placeHook: placeBoardPoint,
   preview: drawThreeDragYarn, restore: renderThreeHook,
   canStart: () => threeState.phase === "repair" && (threeState.repair !== "catch" || Boolean(threeState.orientation)),
   onBlocked: () => threeMiss("Choose knit or purl before catching the strand."),
   onSuccess: advanceThreeDrag,
   onMiss: () => threeMiss("The hook returned to its starting position."),
-  draggingClass: "three-dragging", nearClass: "three-near-target"
+  draggingClass: "column-dragging", nearClass: "column-near-target"
 });
