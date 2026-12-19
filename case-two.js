@@ -84,7 +84,7 @@ function drawYoSwatch() {
 
 function renderYo() {
   setRepairLayout("case-two", yoState.phase);
-  setDiagnosisLayout("case-two", yoState.phase, "yo-diagnosis-heading", "two-help");
+  setDiagnosisHeading("yo-diagnosis-heading", yoState.phase);
   updateCaseBack("two-back", yoState.phase);
   renderCaseProgress("case-two", "yo-phase", yoState.phase);
   casePhases.forEach((phase) => {
@@ -137,15 +137,15 @@ function renderYo() {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "yo-loop-choice";
-      button.style.left = (x / 520 * 100) + "%";
+      button.style.left = (x / boardWidth * 100) + "%";
       button.setAttribute("aria-label", "Select loop " + (index + 1));
       button.title = "Loop " + (index + 1);
       button.addEventListener("click", () => selectYoLoop(index));
       choices.appendChild(button);
     });
   }
-  byId("yo-slide").style.left = (yoExtraX / 520 * 100) + "%";
-  byId("yo-drop").style.left = (430 / 520 * 100) + "%";
+  byId("yo-slide").style.left = (yoExtraX / boardWidth * 100) + "%";
+  byId("yo-drop").style.left = (430 / boardWidth * 100) + "%";
 }
 
 function resetYoHelp() {
@@ -246,17 +246,17 @@ function yoLoopInTarget(dx) {
 
 function moveYoSlide(event) {
   const art = byId("yo-art").querySelector("svg").getBoundingClientRect();
-  const dx = Math.max(0, Math.min(55, (event.clientX - yoDrag.startX) / art.width * 520));
+  const dx = Math.max(0, Math.min(55, (event.clientX - yoDrag.startX) / art.width * boardWidth));
   yoDrag.dx = dx;
   byId("yo-extra").setAttribute("transform", "translate(" + dx + " 0)");
-  yoSlide.style.left = ((yoExtraX + dx) / 520 * 100) + "%";
+  yoSlide.style.left = ((yoExtraX + dx) / boardWidth * 100) + "%";
   byId("yo-board").classList.toggle("target-preview", yoLoopInTarget(dx));
 }
 function clearYoSlide() {
   yoDrag = null;
   const extra = byId("yo-extra");
   if (extra) extra.removeAttribute("transform");
-  yoSlide.style.left = (yoExtraX / 520 * 100) + "%";
+  yoSlide.style.left = (yoExtraX / boardWidth * 100) + "%";
   byId("yo-board").classList.remove("target-preview");
 }
 yoSlide.addEventListener("pointerdown", (event) => {
@@ -281,10 +281,8 @@ yoSlide.addEventListener("lostpointercapture", clearYoSlide);
 yoSlide.addEventListener("click", (event) => { if (event.detail === 0) slideYoOff(); });
 
 function yoHints() {
-  return yoState.phase === "inspect"
-    ? ["Compare the loop count with the pattern.", "Look for a wrap without a V below it."]
-    : yoState.phase === "diagnose"
-      ? ["Compare the stitch count with the pattern instructions.", "Does the pattern ask for an extra loop on this row?"]
+  return yoState.phase === "diagnose"
+    ? ["Compare the stitch count with the pattern instructions.", "Does the pattern ask for an extra loop on this row?"]
       : yoState.step === "select"
         ? ["Look for a loop without a V beneath it.", "Compare the fabric directly below each loop."]
         : yoState.step === "slide"
