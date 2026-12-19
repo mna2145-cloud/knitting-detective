@@ -6,6 +6,7 @@ const screenIds = ["home", "case-screen", "case-two", "case-three", "case-four"]
 const hookCancellations = [];
 const boardWidth = 520;
 const boardHeight = 290;
+const boardCenterX = boardWidth / 2;
 
 // Position HTML controls over the SVG using its viewBox coordinates.
 function placeBoardPoint(element, point) {
@@ -134,7 +135,7 @@ function createCaseHelp(mountId, getHints) {
 // Shared drag controls for the column repairs in Cases 3 and 4.
 // Keyboard users select the hook, then select the target with Enter or Space.
 function attachHookControls(options) {
-  const { hook, target, board, art, homePoint, targetPoint, placeHook, preview,
+  const { hook, target, board, art, homePoint, placeHook, preview,
     canStart, onBlocked, onSuccess, onMiss, restore, draggingClass, nearClass } = options;
   let drag = null;
   let keyboardSelected = false;
@@ -237,20 +238,32 @@ all("[data-controls]").forEach((button) => button.addEventListener("click", () =
   byId("control-guide").showModal();
 }));
 
-// Keep diagnosis help beside the workspace, matching Case 1.
-const diagnosisHelpPositions = new Map();
-function setDiagnosisLayout(screenId, phase, headingId, helpId) {
-  const screen = byId(screenId);
-  const workspace = screen.querySelector(".workspace");
-  const help = byId(helpId);
-  if (!diagnosisHelpPositions.has(helpId)) {
-    const marker = document.createComment("Original help position");
-    help.before(marker);
-    diagnosisHelpPositions.set(helpId, marker);
-  }
+// Diagnosis headings sit above the workspace. Help panels live outside it.
+function setDiagnosisHeading(headingId, phase) {
   byId(headingId).hidden = phase !== "diagnose";
-  if (phase === "diagnose") workspace.after(help);
-  else diagnosisHelpPositions.get(helpId).after(help);
+}
+
+// Preview the strand following the hook during a column repair.
+function drawColumnDragYarn(yarnId, point, strandY) {
+  const yarn = byId(yarnId);
+  yarn.toggleAttribute("hidden", strandY === null);
+  if (strandY === null) return;
+  yarn.querySelector("path").setAttribute("d",
+    `M 238 ${strandY} Q 250 ${strandY - 8} ${point.x} ${point.y} Q 270 ${strandY - 8} 282 ${strandY}`);
+}
+
+// Position the shared hook and target after a column repair state change.
+function renderColumnHook({ hook, target, yarn, visible, homePoint, targetPoint, preview, ready, waiting }) {
+  hook.hidden = !visible;
+  target.hidden = !visible;
+  yarn.setAttribute("hidden", "");
+  if (!visible) return;
+  const home = homePoint();
+  placeBoardPoint(hook, home);
+  placeBoardPoint(target, targetPoint());
+  hook.classList.toggle("hook-ready", ready);
+  hook.classList.toggle("hook-waiting", waiting);
+  preview(home);
 }
 
 // Give every repair the same short settling motion after a successful move.
@@ -263,4 +276,23 @@ function settleHeldLoop(selector, previousPoint, nextPoint) {
     { transform: "translateY(" + (offset || 6) + "px)", opacity: 0.55 },
     { transform: "translateY(0px)", opacity: 1 }
   ], { duration: 220, easing: "ease-out" });
+}
+
+// Keep the notebook in sync with the clues the player has inspected.
+function renderNotebook(id, inspected, entries) {
+  const notebook = byId(id);
+  notebook.replaceChildren();
+  inspected.forEach((index) => {
+    const note = document.createElement("li");
+    note.textContent = entries[index];
+    notebook.appendChild(note);
+  });
+}
+
+
+byId("close-controls").addEventListener("click", () => byId("control-guide").close());
+
+// Cases 3 and 4 use the same vertical spacing for their stitch rows.
+function columnRowY(row) {
+  return 48 + row * 46;
 }
