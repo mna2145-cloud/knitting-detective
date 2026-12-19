@@ -1,4 +1,4 @@
-// Case data and game state. The first draft contains one playable case.
+// Case 1 — a dropped stitch in stockinette.
 const clues = [
   "The intended fabric has a smooth field of V shapes. Compare it with the damaged column.",
   "A loose loop hangs below the needle. It is no longer held in place.",
@@ -15,28 +15,25 @@ const repairSteps = [
 
 const inspectionHints = [
   "Compare the damaged column with the surrounding V shapes.",
-  "Look below the needle for a loop that is hanging free.",
-  "The loose loop and the horizontal ladder are signs of a dropped stitch."
+  "Look below the needle for a loop that is hanging free."
 ];
 
 const diagnosisHints = [
   "Which diagnosis explains both the loose loop and the horizontal strands?",
-  "An extra stitch adds a loop. Here, a loop has slipped out of place.",
-  "The answer is a dropped stitch. The column unraveled below the needle."
+  "An extra stitch adds a loop. Here, a loop has slipped out of place."
 ];
 
 const repairHints = [
-  ["Start at the loose loop.", "Move the hook tip into the highlighted loop.", "Select the hook and then the loop, or drag the tip into it."],
-  ["Work upward from the loop.", "Choose the lowest remaining horizontal strand.", "Catch the highlighted strand, then draw it through the held loop."],
-  ["Keep working upward.", "Pull the next strand through the loop you just made.", "Catch the highlighted strand and draw it through the loop."],
-  ["There is one strand left.", "Pull the top remaining strand through the loop.", "Move the hook to the highlighted strand."],
-  ["The column is rebuilt.", "Move the recovered loop back to the needle.", "Select the hook and the needle target, or drag the tip there."]
+  ["Start at the loose loop.", "Move the hook tip into the highlighted loop."],
+  ["Work upward from the loop.", "Choose the lowest remaining horizontal strand."],
+  ["Keep working upward.", "Pull the next strand through the loop you just made."],
+  ["There is one strand left.", "Pull the top remaining strand through the loop."],
+  ["The column is rebuilt.", "Move the recovered loop back to the needle."]
 ];
 
 const pullHints = [
   "The strand is on the hook. Draw it through the held loop.",
-  "Move the hook back toward the previous loop.",
-  "Place the hook tip in the highlighted loop to draw the strand through."
+  "Move the hook back toward the previous loop."
 ];
 
 function newState() {
@@ -48,18 +45,14 @@ function newState() {
     repairStep: 0,
     pulling: false,
     hookPoint: null,
-    hookSelected: false,
-    incorrectAttempts: 0,
-    reminderShown: false,
-    hintLevel: -1
+    hookSelected: false
   };
 }
 
 let state = newState();
 let guidePage = 0;
 
-const byId = (id) => document.getElementById(id);
-const all = (selector) => Array.from(document.querySelectorAll(selector));
+const oneHelp = createCaseHelp("one-help", () => currentHints());
 
 // Keep the notebook in sync with the clues the player has inspected.
 function renderNotebook(id, inspected, entries) {
@@ -71,7 +64,6 @@ function renderNotebook(id, inspected, entries) {
     notebook.appendChild(note);
   });
 }
-const phases = ["inspect", "diagnose", "repair", "complete"];
 
 // Each SVG gets its own gradient IDs, including the small reference swatch.
 let swatchSequence = 0;
@@ -85,14 +77,8 @@ function drawSwatch(container, step, focus = -1, animate = false, hideLoop = fal
   let needleFront = "";
   const rightTip = intact || step >= 4 ? 276 : 308;
 
-  // Layer a shadow, yarn color, and highlight to give each strand depth.
-  function cord(path, fixed = false) {
-    const group = fixed && animate ? " yarn-settle" : "";
-    return '<g class="cord' + group + '">'
-      + '<path class="yarn-shadow" d="' + path + '"/>'
-      + '<path class="yarn-body" stroke="url(#' + id + '-yarn)" d="' + path + '"/>'
-      + '<path class="yarn-light" d="' + path + '"/>'
-      + '</g>';
+  function cord(path) {
+    return yarnCord(path);
   }
 
   // Each top stitch wraps around a needle and continues into its V.
@@ -120,14 +106,8 @@ function drawSwatch(container, step, focus = -1, animate = false, hideLoop = fal
       if (ladder) {
         stitches += cord("M " + (x - 22) + " " + y + " h 44");
       } else if (!looseLoop) {
-        const path = "M " + (x - 22) + " " + (y - 19)
-          + " C " + (x - 22) + " " + (y - 4) + " " + (x - 9) + " " + (y + 11) + " " + x + " " + (y + 19)
-          + " C " + (x + 9) + " " + (y + 11) + " " + (x + 22) + " " + (y - 4) + " " + (x + 22) + " " + (y - 19);
         const fixed = !intact && col === 4 && row < 3;
-        stitches += cord(path, fixed);
-        // Short diagonal marks suggest the twist of the yarn.
-        stitches += '<path class="yarn-twist" d="M ' + (x - 24) + ' ' + (y - 9)
-          + ' l 10 4 M ' + (x + 11) + ' ' + (y + 2) + ' l 10 -5"/>';
+        stitches += drawStitch(x, y, "knit", { settled: fixed && animate });
       }
     }
   }
@@ -154,9 +134,6 @@ function drawSwatch(container, step, focus = -1, animate = false, hideLoop = fal
     + '<defs>'
     + '<linearGradient id="' + id + '-cloth" x2="0" y2="1">'
     + '<stop stop-color="#f6efe2"/><stop offset="1" stop-color="#dfd2ba"/></linearGradient>'
-    + '<linearGradient id="' + id + '-yarn" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="290">'
-    + '<stop stop-color="#a9bca0"/><stop offset=".45" stop-color="#658a71"/>'
-    + '<stop offset="1" stop-color="#385e4d"/></linearGradient>'
     + '<linearGradient id="' + id + '-metal" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="28">'
     + '<stop stop-color="#e0c394"/><stop offset=".5" stop-color="#9b7852"/>'
     + '<stop offset="1" stop-color="#68513b"/></linearGradient>'
@@ -177,16 +154,15 @@ function drawSwatch(container, step, focus = -1, animate = false, hideLoop = fal
 }
 
 function resetHints() {
-  state.hintLevel = -1;
-  byId("hint-panel").hidden = true;
+  oneHelp.reset(state.phase);
 }
 
 function showHome() {
   closeRepairDemo();
-  byId("case-two").hidden = true;
+  updateCaseFourCard();
+  updateCaseThreeCard();
   updateCaseTwoCard();
-  byId("home").hidden = false;
-  byId("case-screen").hidden = true;
+  showGameScreen("home");
   byId("start-case").textContent = state.started
     ? (state.phase === "complete" ? "Play Again" : "Resume Case")
     : "Start Case";
@@ -201,23 +177,17 @@ function startNewCase() {
 
 function showPhase(phase) {
   if (phase !== "repair") closeRepairDemo();
-  byId("case-two").hidden = true;
   state.phase = phase;
-  byId("home").hidden = true;
-  byId("case-screen").hidden = false;
-  phases.forEach((name) => {
+  updateCaseBack("one-back", phase);
+  showGameScreen("case-screen");
+  renderCaseProgress("case-screen", "phase", phase);
+  casePhases.forEach((name) => {
     byId(name).hidden = name !== phase;
-    const step = document.querySelector('[data-phase="' + name + '"]');
-    step.classList.toggle("current", name === phase);
-    if (name === phase) {
-      step.setAttribute("aria-current", "step");
-    } else {
-      step.removeAttribute("aria-current");
-    }
   });
   resetHints();
 
   if (phase === "inspect") renderInspection();
+  if (phase === "diagnose") drawSwatch(byId("diagnose-art"), 0);
   if (phase === "repair") renderRepair();
   if (phase === "complete") {
     drawSwatch(byId("original-art"), 0);
@@ -246,6 +216,7 @@ function renderInspection() {
   all("[data-clue]").forEach((button) => {
     const index = Number(button.dataset.clue);
     button.disabled = index > state.inspected.length;
+    button.classList.toggle("inspected", state.inspected.includes(index));
     button.classList.toggle("selected", index === state.selectedClue);
     button.setAttribute("aria-pressed", String(index === state.selectedClue));
   });
@@ -259,6 +230,7 @@ function chooseDiagnosis(answer) {
     byId("diagnosis-feedback").textContent = "";
     showPhase("repair");
   } else {
+    oneHelp.miss();
     byId("diagnosis-feedback").textContent =
       "Try again. Consider the loose loop and the ladder above it.";
   }
@@ -273,6 +245,7 @@ function repairTarget() {
 function setHookPosition(point) {
   const hook = byId("hook");
   hook.classList.toggle("placed", Boolean(point));
+  hook.classList.toggle("hook-ready", state.repairStep > 0);
   if (point) {
     hook.style.setProperty("--hook-x", (point.x / 520 * 100) + "%");
     hook.style.setProperty("--hook-y", (point.y / 290 * 100) + "%");
@@ -323,13 +296,10 @@ function renderRepair() {
     : repairSteps[state.repairStep].instruction;
   const strands = Math.min(3, Math.max(0, state.repairStep - 1));
   byId("repair-progress").textContent = strands + " of 3 strands restored";
-  byId("reminder").hidden = !state.reminderShown;
 }
 
 function registerMiss() {
-  state.incorrectAttempts++;
-  if (state.incorrectAttempts >= 3) state.reminderShown = true;
-  byId("reminder").hidden = !state.reminderShown;
+  oneHelp.miss();
   byId("repair-status").textContent = "The hook returned to its previous position.";
 }
 
@@ -338,8 +308,6 @@ function performRepairAction(moveFocus = false) {
   const pulledStep = state.pulling ? state.repairStep : 0;
   const target = repairTarget();
   const previousPoint = state.hookPoint || target;
-  state.incorrectAttempts = 0;
-  state.reminderShown = false;
 
   if (state.repairStep >= 1 && state.repairStep <= 3 && !state.pulling) {
     // Catch the next horizontal strand before pulling it through.
@@ -364,15 +332,7 @@ function performRepairAction(moveFocus = false) {
   renderRepair();
   if (pulledStep) playRepairDemo(pulledStep === 1 ? 4400 : 1900);
 
-  // The held loop settles onto the hook after a catch or pull.
-  const motion = byId("held-loop").querySelector(".loop-motion");
-  if (state.hookPoint && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && motion.animate) {
-    const offset = previousPoint.y - state.hookPoint.y;
-    motion.animate([
-      { transform: "translateY(" + (offset || 6) + "px)", opacity: 0.55 },
-      { transform: "translateY(0px)", opacity: 1 }
-    ], { duration: 220, easing: "ease-out" });
-  }
+  settleHeldLoop("#held-loop .loop-motion", previousPoint, state.hookPoint);
   byId("repair-status").textContent = byId("repair-instruction").textContent;
   if (moveFocus) byId("hook").focus();
 }
@@ -393,6 +353,9 @@ let demoDuration = 4400;
 let demoLastTime = null;
 let demoPlaying = false;
 let demoCaptionIndex = -1;
+let demoHost = null;
+const demoOrigin = document.createComment("Repair demo home");
+byId("repair-demo").before(demoOrigin);
 
 function drawRepairDemo(progress) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -449,14 +412,20 @@ function tickRepairDemo(time) {
   }
 }
 
-function playRepairDemo(duration = 4400) {
+function playRepairDemo(duration = 4400, hostId = demoHost ? demoHost.id : "repair") {
+  const host = byId(hostId);
+  if (demoHost !== host) {
+    closeRepairDemo();
+    demoHost = host;
+    host.appendChild(byId("repair-demo"));
+  }
   cancelAnimationFrame(demoFrameId);
   demoDuration = duration;
   demoProgress = 0;
   demoLastTime = null;
   demoCaptionIndex = -1;
   demoPlaying = true;
-  byId("repair").classList.add("demo-open");
+  demoHost.classList.add("demo-open");
   byId("repair-demo").hidden = false;
   byId("demo-pause").disabled = false;
   byId("demo-pause").textContent = "Pause";
@@ -468,8 +437,10 @@ function closeRepairDemo() {
   cancelAnimationFrame(demoFrameId);
   demoPlaying = false;
   demoLastTime = null;
-  byId("repair").classList.remove("demo-open");
+  if (demoHost) demoHost.classList.remove("demo-open");
   byId("repair-demo").hidden = true;
+  demoOrigin.after(byId("repair-demo"));
+  demoHost = null;
 }
 
 // Hints are requested explicitly and never advance the repair.
@@ -478,14 +449,6 @@ function currentHints() {
   if (state.phase === "diagnose") return diagnosisHints;
   if (state.phase === "repair") return state.pulling ? pullHints : repairHints[state.repairStep];
   return [];
-}
-
-function showNextHint() {
-  const hints = currentHints();
-  if (state.hintLevel < hints.length - 1) state.hintLevel++;
-  byId("hint-text").textContent = hints[state.hintLevel];
-  byId("hint-panel").hidden = false;
-  byId("next-hint").hidden = state.hintLevel >= hints.length - 1;
 }
 
 function renderGuide() {
@@ -503,6 +466,16 @@ function openGuide() {
 }
 
 byId("case-list").addEventListener("click", showHome);
+byId("one-back").addEventListener("click", () => {
+  if (state.phase === "inspect") return showHome();
+  if (state.phase === "complete") {
+    state.repairStep = 0;
+    state.pulling = false;
+    state.hookPoint = null;
+    return showPhase("repair");
+  }
+  showPhase(state.phase === "repair" ? "diagnose" : "inspect");
+});
 byId("finish-list").addEventListener("click", showHome);
 byId("start-case").addEventListener("click", () => {
   if (state.started && state.phase !== "complete") showPhase(state.phase);
@@ -513,19 +486,9 @@ all("[data-clue]").forEach((button) => {
   button.addEventListener("click", () => selectClue(Number(button.dataset.clue)));
 });
 byId("to-diagnosis").addEventListener("click", () => showPhase("diagnose"));
-byId("back-to-evidence").addEventListener("click", () => showPhase("inspect"));
 all("[data-answer]").forEach((button) => {
   button.addEventListener("click", () => chooseDiagnosis(button.dataset.answer));
 });
-all("[data-hint]").forEach((button) => button.addEventListener("click", () => {
-  if (byId("hint-panel").hidden && state.hintLevel >= 0) {
-    byId("hint-panel").hidden = false;
-  } else {
-    showNextHint();
-  }
-}));
-byId("next-hint").addEventListener("click", showNextHint);
-byId("close-hint").addEventListener("click", () => { byId("hint-panel").hidden = true; });
 // Drag the hook, or select the hook and then the target.
 const hook = byId("hook");
 const board = byId("repair-board");
@@ -536,8 +499,8 @@ let suppressHookClick = false;
 function toolTip() {
   const tool = hook.querySelector("svg").getBoundingClientRect();
   const art = byId("repair-art").querySelector("svg").getBoundingClientRect();
-  const x = tool.left + tool.width * 160 / 180;
-  const y = tool.top + tool.height * 22 / 72;
+  const x = tool.left + tool.width * 10 / 100;
+  const y = tool.top + tool.height * 28 / 45;
   return {
     x: (x - art.left) / art.width * 520,
     y: (y - art.top) / art.height * 290,
@@ -547,10 +510,7 @@ function toolTip() {
 }
 
 function tipAtTarget(tip) {
-  const target = targetButton.getBoundingClientRect();
-  const padding = 10;
-  return tip.clientX >= target.left - padding && tip.clientX <= target.right + padding
-    && tip.clientY >= target.top - padding && tip.clientY <= target.bottom + padding;
+  return pointInTarget(tip.clientX, tip.clientY, targetButton);
 }
 
 function moveDraggedHook(event) {
@@ -619,12 +579,17 @@ targetButton.addEventListener("click", (event) => {
   });
 });
 
-byId("open-controls").addEventListener("click", () => byId("control-guide").showModal());
 byId("close-controls").addEventListener("click", () => byId("control-guide").close());
 
 byId("open-demo").addEventListener("click", () => {
   playRepairDemo();
   byId("repair-demo").scrollIntoView({ block: "nearest" });
+});
+all("[data-repair-demo]").forEach((button) => {
+  button.addEventListener("click", () => {
+    playRepairDemo(4400, button.dataset.repairDemo);
+    byId("repair-demo").scrollIntoView({ block: "nearest" });
+  });
 });
 byId("demo-replay").addEventListener("click", () => playRepairDemo());
 byId("close-demo").addEventListener("click", closeRepairDemo);
