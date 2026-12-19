@@ -5,10 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Knitting Detective</title>
   <link rel="stylesheet" href="style.css">
+  <script src="game-ui.js" defer></script>
+  <script src="knit-art.js" defer></script>
   <script src="script.js" defer></script>
   <script src="case-two.js" defer></script>
+  <script src="case-three.js" defer></script>
+  <script src="case-four.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute; overflow:hidden">
+    <defs>
+      <linearGradient id="shared-yarn" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="290">
+        <stop stop-color="#a9bca0"/>
+        <stop offset=".45" stop-color="#658a71"/>
+        <stop offset="1" stop-color="#385e4d"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <template id="crochet-hook-art">
+    <svg viewBox="0 0 100 45" aria-hidden="true">
+      <path class="hook-shaft" d="M 13 31 Q 3 36 4 27 Q 5 23 10 24 Q 8 29 15 26 L 65 10 L 69 17 Z"/>
+      <path class="hook-handle" d="M 60 10 L 91 2 Q 97 1 98 7 Q 99 12 93 14 L 66 22 Q 59 23 57 17 Q 55 12 60 10 Z"/>
+      <path class="hook-loop" d="M 12 29 Q 2 20 8 14 Q 14 9 19 16 Q 23 23 12 29"/>
+    </svg>
+  </template>
+
   <header class="site-header">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
@@ -34,6 +55,7 @@
       <p class="eyebrow">Detective’s desk</p>
       <h2 tabindex="-1">Case List</h2>
       <p class="intro-copy">Investigate knitting mistakes and repair the fabric one step at a time.</p>
+      <button id="learn-basics" class="primary" type="button">Learn the Basics</button>
       <article class="card case-card">
         <div class="case-illustration" aria-hidden="true">
           <svg viewBox="0 0 240 170" fill="none">
@@ -91,12 +113,50 @@
           <button id="start-case-two" class="primary" type="button">Start Case</button>
         </div>
       </article>
-      <button id="learn-basics" type="button">Learn the Basics</button>
+      <article class="card case-card">
+        <div class="case-illustration" aria-hidden="true">
+          <svg viewBox="0 0 240 170" fill="none">
+            <g stroke="#547f69" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 42 35 Q 43 53 60 67 Q 77 53 78 35 M 83 35 Q 84 53 101 67 Q 118 53 119 35 M 124 35 Q 125 53 142 67 Q 159 53 160 35 M 165 35 Q 166 53 183 67 Q 200 53 201 35"/>
+              <path d="M 42 75 Q 43 93 60 107 Q 77 93 78 75 M 83 75 Q 84 93 101 107 Q 118 93 119 75 M 124 75 Q 133 65 142 78 Q 151 88 160 75 M 165 75 Q 166 93 183 107 Q 200 93 201 75"/>
+              <path d="M 42 115 Q 43 133 60 147 Q 77 133 78 115 M 83 115 Q 84 133 101 147 Q 118 133 119 115 M 124 115 Q 125 133 142 147 Q 159 133 160 115 M 165 115 Q 166 133 183 147 Q 200 133 201 115"/>
+            </g>
+            <circle cx="142" cy="78" r="22" stroke="#a86b3d" stroke-width="3" stroke-dasharray="5 4"/>
+          </svg>
+        </div>
+        <div class="case-card-copy">
+          <p class="eyebrow">Case 03</p>
+          <h3>The Stitch That Breaks the Pattern</h3>
+          <p>One stitch looks different from the rest. Find the mismatch and rebuild its column.</p>
+          <button id="start-case-three" class="primary" type="button">Start Case</button>
+        </div>
+      </article>
+      <article class="card case-card">
+        <div class="case-illustration" aria-hidden="true">
+          <svg viewBox="0 0 240 170" fill="none" stroke="#547f69" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 40 35 Q 42 53 57 65 Q 72 53 74 35 M 108 35 Q 110 53 125 65 Q 140 53 142 35 M 176 35 Q 178 53 193 65 Q 208 53 210 35
+                     M 74 78 Q 76 96 91 108 Q 106 96 108 78 M 142 78 Q 144 96 159 108 Q 174 96 176 78
+                     M 40 120 Q 42 138 57 150 Q 72 138 74 120 M 108 120 Q 110 138 125 150 Q 140 138 142 120 M 176 120 Q 178 138 193 150 Q 208 138 210 120"/>
+            <path d="M 75 52 Q 91 38 107 52 Q 91 62 75 52 M 143 52 Q 159 38 175 52 Q 159 62 143 52
+                     M 41 95 Q 57 81 73 95 Q 57 105 41 95 M 109 95 Q 125 81 141 95 Q 125 105 109 95 M 177 95 Q 193 81 209 95 Q 193 105 177 95
+                     M 75 137 Q 91 123 107 137 Q 91 147 75 137 M 143 137 Q 159 123 175 137 Q 159 147 143 137" stroke="#a86b3d"/>
+          </svg>
+        </div>
+        <div class="case-card-copy">
+          <p class="eyebrow">Case 04</p>
+          <h3>The Seed Stitch Run</h3>
+          <p>A dropped stitch interrupts a textured pattern. Read the chart to rebuild the column.</p>
+          <button id="start-case-four" class="primary" type="button">Start Case</button>
+        </div>
+      </article>
     </section>
 
     <section id="case-screen" class="screen" hidden>
+      <div class="case-heading">
       <p class="eyebrow">Case 01</p>
-      <h2 tabindex="-1">The Damaged Swatch</h2>
+        <h2 tabindex="-1">The Damaged Swatch</h2>
+        <button id="one-back" class="case-back" type="button">Back to Case List</button>
+      </div>
       <ol class="steps" aria-label="Case progress">
         <li data-phase="inspect">Examine Evidence</li>
         <li data-phase="diagnose">Identify the Mistake</li>
@@ -109,21 +169,21 @@
         <p>Select the numbered markers or evidence buttons in order.</p>
         <div class="workspace">
           <div>
-            <div class="art-wrap">
+            <div class="swatch-board">
               <div id="inspect-art" class="art"></div>
-              <button class="marker marker-one" data-clue="0" type="button" aria-label="Inspect fabric">1</button>
-              <button class="marker marker-two" data-clue="1" type="button" aria-label="Inspect loose loop">2</button>
-              <button class="marker marker-three" data-clue="2" type="button" aria-label="Inspect ladder">3</button>
+              <button class="marker marker-one evidence-card" data-clue="0" type="button" aria-label="Inspect fabric">1</button>
+              <button class="marker marker-two evidence-card" data-clue="1" type="button" aria-label="Inspect loose loop">2</button>
+              <button class="marker marker-three evidence-card" data-clue="2" type="button" aria-label="Inspect ladder">3</button>
             </div>
             <p class="caption">Simplified view of the damaged swatch</p>
           </div>
           <aside class="card">
             <h4>Detective’s Notebook</h4>
-            <p id="clue-progress">0 of 3 clues inspected</p>
-            <div class="stack">
-              <button data-clue="0" type="button">1. Compare fabric</button>
-              <button data-clue="1" type="button">2. Find loose loop</button>
-              <button data-clue="2" type="button">3. Inspect ladder</button>
+            <p id="clue-progress" class="clue-progress">0 of 3 clues inspected</p>
+            <div class="stack evidence-cards">
+              <button data-clue="0" type="button" class="evidence-card"><span>Evidence 01</span>Compare fabric</button>
+              <button data-clue="1" type="button" class="evidence-card"><span>Evidence 02</span>Find loose loop</button>
+              <button data-clue="2" type="button" class="evidence-card"><span>Evidence 03</span>Inspect ladder</button>
             </div>
             <p id="clue-description" aria-live="polite">Select the first clue to begin.</p>
             <ol id="case-notes" class="notebook-entries" aria-label="Collected evidence"></ol>
@@ -134,33 +194,36 @@
           </aside>
         </div>
         <div class="actions">
-          <button data-hint type="button">Hint</button>
           <button id="to-diagnosis" class="primary" type="button" disabled>Identify the Mistake</button>
         </div>
       </section>
 
       <section id="diagnose" class="phase" hidden>
         <h3 tabindex="-1">Identify the Mistake</h3>
-        <p>Which mistake best explains the evidence?</p>
-        <div class="stack choices">
-          <button data-answer="dropped" type="button">Dropped stitch</button>
-          <button data-answer="extra" type="button">Extra stitch</button>
-          <button data-answer="texture" type="button">Knit or purl mismatch</button>
-        </div>
-        <p id="diagnosis-feedback" role="status"></p>
-        <div class="actions">
-          <button id="back-to-evidence" type="button">Review Evidence</button>
-          <button data-hint type="button">Hint</button>
+        <div class="workspace">
+          <div>
+            <div class="swatch-board"><div id="diagnose-art" class="art"></div></div>
+            <p class="caption">Simplified view of the damaged swatch</p>
+          </div>
+          <div class="card">
+            <p>Which mistake best explains the evidence?</p>
+            <div class="stack choices">
+              <button data-answer="dropped" type="button">Dropped stitch</button>
+              <button data-answer="extra" type="button">Extra stitch</button>
+              <button data-answer="texture" type="button">Knit/purl mismatch</button>
+            </div>
+            <p id="diagnosis-feedback" role="status" class="feedback-message"></p>
+          </div>
         </div>
       </section>
 
       <section id="repair" class="phase" hidden>
         <div class="repair-heading">
           <h3 tabindex="-1">Restore the Stitch</h3>
-          <button id="open-controls" type="button">Control Settings</button>
+          <button data-controls="one" type="button">Control Settings</button>
         </div>
         <p>Drag the hook to each target, or select the hook and target with the keyboard.</p>
-        <div id="repair-board" class="art-wrap repair-board">
+        <div id="repair-board" class="swatch-board repair-board">
           <div id="repair-art" class="art"></div>
           <svg id="repair-yarn" viewBox="0 0 520 290" aria-hidden="true" hidden>
             <g id="held-loop">
@@ -173,47 +236,12 @@
             <path id="pulled-strand" class="held-thread" d=""/>
           </svg>
           <button id="repair-target" type="button" tabindex="-1" disabled aria-label="Repair target"></button>
-          <button id="hook" type="button" aria-label="Select crochet hook" aria-describedby="repair-instruction" title="Drag or select the crochet hook">
-            <svg viewBox="0 0 180 72" aria-hidden="true">
-              <defs>
-                <linearGradient id="hook-steel" x1="0" y1="0" x2="0" y2="1">
-                  <stop stop-color="#eef2ef"/>
-                  <stop offset=".28" stop-color="#9eaeab"/>
-                  <stop offset=".5" stop-color="#f5f7ef"/>
-                  <stop offset=".78" stop-color="#879792"/>
-                  <stop offset="1" stop-color="#566963"/>
-                </linearGradient>
-                <linearGradient id="hook-handle" x1="0" y1="0" x2=".2" y2="1">
-                  <stop stop-color="#d29b68"/>
-                  <stop offset=".35" stop-color="#aa6c42"/>
-                  <stop offset=".75" stop-color="#805034"/>
-                  <stop offset="1" stop-color="#603b29"/>
-                </linearGradient>
-              </defs>
-              <path d="M 76 37 L 145 17 C 151 15 151 8 160 7
-                C 168 6 172 10 171 16 C 170 21 164 24 159 23
-                L 161 19 C 165 18 167 15 164 13
-                C 161 11 158 14 157 18 C 156 23 152 25 147 26
-                L 79 46 Z" fill="url(#hook-steel)" stroke="#667771" stroke-width="1.2"/>
-              <path d="M 85 39 L 146 21" stroke="#f7fbef" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
-              <path d="M 10 49 Q 7 55 13 62 Q 16 66 23 64
-                L 76 48 Q 84 45 82 38 Q 80 31 73 32
-                L 20 42 Q 13 44 10 49 Z"
-                fill="url(#hook-handle)" stroke="#65412c" stroke-width="1.5"/>
-              <path d="M 19 49 Q 43 43 72 37 M 17 55 Q 43 49 68 42
-                M 25 60 Q 44 55 61 49"
-                fill="none" stroke="#edbb85" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
-              <path d="M 32 47 Q 48 42 62 40 Q 67 40 68 43
-                Q 68 47 63 49 L 37 57 Q 32 58 30 54 Q 28 50 32 47 Z"
-                fill="#75462e" opacity=".45"/>
-            </svg>
+          <button id="hook" type="button" aria-label="Select crochet hook" aria-describedby="repair-instruction" title="Drag or select the crochet hook" data-crochet-hook>
           </button>
         </div>
         <p id="repair-instruction"></p>
         <p id="repair-progress" class="caption"></p>
-        <p id="reminder" class="reminder" hidden>Hints are available if you would like help. Select Hint to view one.</p>
         <div class="actions">
-          <button data-hint type="button">Hint</button>
           <button id="open-demo" type="button">Slow Repair Demo</button>
         </div>
         <section id="repair-demo" class="card repair-demo" aria-labelledby="demo-title" hidden>
@@ -267,7 +295,10 @@
       </section>
 
       <section id="complete" class="phase" hidden>
-        <div class="solved-stamp" aria-hidden="true">Case Solved</div>
+        <div class="solved-celebration" aria-hidden="true">
+          <span class="solved-stamp">Case Solved</span>
+          <svg class="solved-yarn" viewBox="0 0 150 42"><path d="M 3 28 C 28 3 38 43 57 23 C 75 4 91 4 89 22 C 87 40 66 30 77 18 C 91 3 112 33 147 13"/></svg>
+        </div>
         <h3 tabindex="-1">Case Closed</h3>
         <div class="workspace">
           <div class="card">
@@ -286,27 +317,30 @@
         </div>
       </section>
 
-      <aside id="hint-panel" class="card hint-panel" hidden>
-        <h3>Case Hint</h3>
-        <p id="hint-text" aria-live="polite"></p>
-        <div class="actions">
-          <button id="next-hint" type="button">More Help</button>
-          <button id="close-hint" type="button">Close Hint</button>
-        </div>
-      </aside>
+      <div id="one-help" class="case-help"></div>
     </section>
     <section id="case-two" class="screen" hidden>
+      <div class="case-heading">
       <p class="eyebrow">Case 02</p>
-      <h2>The Unexpected Hole</h2>
+        <h2>The Unexpected Hole</h2>
+        <button id="two-back" class="case-back" type="button">Back to Case List</button>
+      </div>
       <ol class="steps" aria-label="Case progress">
         <li data-yo-phase="inspect">Examine Evidence</li>
         <li data-yo-phase="diagnose">Identify the Mistake</li>
         <li data-yo-phase="repair">Restore the Stitch</li>
         <li data-yo-phase="complete">Case Solved</li>
       </ol>
+      <div id="yo-diagnosis-heading" hidden>
+        <h3 tabindex="-1">Identify the Mistake</h3>
+      </div>
+      <div id="yo-evidence-intro">
+        <h3 tabindex="-1">Inspect the Evidence</h3>
+        <p>Select the evidence cards in order.</p>
+      </div>
       <div class="workspace">
         <div>
-          <div id="yo-board" class="art-wrap">
+          <div id="yo-board" class="swatch-board">
             <div id="yo-art" class="art"></div>
             <div id="yo-choices" hidden></div>
             <button id="yo-slide" type="button" aria-label="Drag selected extra loop" hidden></button>
@@ -316,36 +350,42 @@
         </div>
         <div class="card">
           <section data-yo-panel="inspect">
-            <h3 tabindex="-1">Detective’s Notebook</h3>
-            <div class="stack">
-              <button data-yo-clue="0" type="button">1. Count stitches</button>
-              <button data-yo-clue="1" type="button" disabled>2. Read the pattern</button>
-              <button data-yo-clue="2" type="button" disabled>3. Inspect the gap</button>
+            <h4>Detective’s Notebook</h4>
+            <p id="yo-clue-progress" class="clue-progress">0 of 3 clues inspected</p>
+            <div class="stack evidence-cards">
+              <button data-yo-clue="0" type="button" class="evidence-card"><span>Evidence 01</span>Count stitches</button>
+              <button data-yo-clue="1" type="button" disabled class="evidence-card"><span>Evidence 02</span>Read the pattern</button>
+              <button data-yo-clue="2" type="button" disabled class="evidence-card"><span>Evidence 03</span>Inspect the gap</button>
             </div>
             <p id="yo-clue-text" role="status">Start by counting the loops on the needles.</p>
             <ol id="yo-notes" class="notebook-entries" aria-label="Collected evidence"></ol>
-            <button id="yo-diagnose" class="primary" type="button" disabled>Identify the Mistake</button>
           </section>
           <section data-yo-panel="diagnose" hidden>
-            <h3 tabindex="-1">Identify the Mistake</h3>
-            <div class="stack">
+            <p>Which mistake best explains the evidence?</p>
+            <div class="stack choices">
               <button data-yo-answer="accidental" type="button">Accidental yarn over</button>
               <button data-yo-answer="dropped" type="button">Dropped stitch</button>
               <button data-yo-answer="planned" type="button">Intentional yarn over</button>
             </div>
           </section>
-          <section data-yo-panel="repair" hidden>
-            <h3 tabindex="-1">Restore the Stitch</h3>
-            <p id="yo-instruction"></p>
-            <button id="yo-slide-button" class="primary" type="button" hidden>Slide Selected Loop Off</button>
-            <div id="yo-ease" class="stack" hidden>
+          <section class="repair-panel" data-yo-panel="repair" hidden>
+            <div class="repair-heading">
+              <h3 tabindex="-1">Restore the Stitch</h3>
+              <button data-controls="two" type="button">Control Settings</button>
+            </div>
+            <p id="yo-instruction" class="repair-instruction"></p>
+            <button id="yo-slide-button" class="primary repair-actions" type="button" hidden>Slide Selected Loop Off</button>
+            <div id="yo-ease" class="stack repair-actions" hidden>
               <button data-ease="left" type="button">Ease Slack Left</button>
               <button data-ease="right" type="button">Ease Slack Right</button>
             </div>
-            <button id="yo-finish" class="primary" type="button" hidden>Finish Repair</button>
+            <button id="yo-finish" class="primary repair-actions" type="button" hidden>Finish Repair</button>
           </section>
           <section data-yo-panel="complete" hidden>
-            <div class="solved-stamp" aria-hidden="true">Case Solved</div>
+            <div class="solved-celebration" aria-hidden="true">
+              <span class="solved-stamp">Case Solved</span>
+              <svg class="solved-yarn" viewBox="0 0 150 42"><path d="M 3 28 C 28 3 38 43 57 23 C 75 4 91 4 89 22 C 87 40 66 30 77 18 C 91 3 112 33 147 13"/></svg>
+            </div>
             <h3 tabindex="-1">Case Closed</h3>
             <p>The count is back to 8. Moving the working yarn between the needles when switching stitches can prevent an accidental wrap.</p>
             <details>
@@ -373,14 +413,170 @@
             </details>
             <div class="actions">
               <button id="yo-replay" type="button">Replay Case</button>
-              <button id="yo-home" type="button">Case List</button>
+              <button id="yo-home" type="button">Choose Another Case</button>
             </div>
           </section>
-          <p id="yo-feedback" role="status"></p>
-          <p id="yo-reminder" class="reminder" hidden>Hints are available if you would like help.</p>
-          <button id="yo-hint" type="button">Hint</button>
-          <p id="yo-hint-text" aria-live="polite" hidden></p>
+          <p id="yo-feedback" role="status" class="feedback-message"></p>
+          <div id="two-help" class="case-help"></div>
         </div>
+      </div>
+      <div id="yo-evidence-actions" class="actions">
+        <button id="yo-diagnose" class="primary" type="button" disabled>Identify the Mistake</button>
+      </div>
+    </section>
+    <section id="case-three" class="screen" hidden>
+      <div class="case-heading">
+      <p class="eyebrow">Case 03</p>
+        <h2>The Stitch That Breaks the Pattern</h2>
+        <button id="three-back" class="case-back" type="button">Back to Case List</button>
+      </div>
+      <ol class="steps" aria-label="Case progress">
+        <li data-three-phase="inspect">Examine Evidence</li>
+        <li data-three-phase="diagnose">Identify the Mistake</li>
+        <li data-three-phase="repair">Restore the Stitch</li>
+        <li data-three-phase="complete">Case Solved</li>
+      </ol>
+      <div id="three-diagnosis-heading" hidden>
+        <h3 tabindex="-1">Identify the Mistake</h3>
+      </div>
+      <div id="three-evidence-intro">
+        <h3 tabindex="-1">Find the Unusual Stitch</h3>
+      </div>
+      <div class="workspace">
+        <div>
+          <div id="three-board" class="swatch-board">
+            <div id="three-art" class="art"></div>
+            <div id="three-targets" class="three-targets"></div>
+            <button id="three-drop-target" class="column-target" type="button" tabindex="-1" aria-label="Place hook at the highlighted target" hidden></button>
+            <svg id="three-drag-yarn" class="column-yarn" viewBox="0 0 520 290" aria-hidden="true" hidden><path d=""/></svg>
+            <div id="three-hook-control" class="column-hook" role="button" tabindex="0" aria-label="Select crochet hook" aria-pressed="false" hidden data-crochet-hook>
+            </div>
+          </div>
+          <p class="caption">Front view of the fabric. The needle is at the top.</p>
+        </div>
+        <div class="card">
+          <section data-three-panel="inspect">
+            <h4>Detective’s Notebook</h4>
+            <p id="three-clue-progress" class="clue-progress">0 of 1 clue inspected</p>
+            <p>The pattern calls for a smooth field of V shapes. Select the stitch that looks different.</p>
+            <details><summary>Compare with the intended fabric</summary><div id="three-reference" class="art"></div></details>
+          </section>
+          <section data-three-panel="diagnose" hidden>
+            <p>Which mistake best explains the evidence?</p>
+            <div class="stack choices">
+              <button data-three-answer="dropped" type="button">Dropped stitch</button>
+              <button data-three-answer="extra" type="button">Extra stitch</button>
+              <button data-three-answer="mismatch" type="button">Knit/purl mismatch</button>
+            </div>
+          </section>
+          <section id="three-repair-panel" class="repair-panel" data-three-panel="repair" hidden>
+            <div class="repair-heading">
+              <h3 tabindex="-1">Restore the Stitch</h3>
+              <button data-controls="three" type="button">Control Settings</button>
+            </div>
+            <p id="three-instruction" class="repair-instruction"></p>
+            <p id="three-progress" class="caption"></p>
+            <div class="actions repair-actions"><button type="button" data-repair-demo="three-repair-panel">Slow Repair Demo</button></div>
+            <div id="three-orient" class="stack repair-actions" hidden>
+              <button data-orientation="knit" type="button">Knit appearance · V</button>
+              <button data-orientation="purl" type="button">Purl appearance · bump</button>
+            </div>
+          </section>
+          <section data-three-panel="complete" hidden>
+            <div class="solved-celebration" aria-hidden="true"><span class="solved-stamp">Case Solved</span><svg class="solved-yarn" viewBox="0 0 150 42"><path d="M 3 28 C 28 3 38 43 57 23 C 75 4 91 4 89 22 C 87 40 66 30 77 18 C 91 3 112 33 147 13"/></svg></div>
+            <h3 tabindex="-1">Case Closed</h3>
+            <p>You rebuilt the column with knit appearances, restoring the stockinette pattern.</p>
+            <div class="actions"><button id="three-replay" type="button">Replay Case</button> <button id="three-home" type="button">Choose Another Case</button></div>
+          </section>
+          <p id="three-feedback" role="status" class="feedback-message"></p>
+          <div id="three-help" class="case-help"></div>
+        </div>
+      </div>
+      <div id="three-evidence-actions" class="actions">
+        <button id="three-diagnose" class="primary" type="button" disabled>Identify the Mistake</button>
+      </div>
+    </section>
+    <section id="case-four" class="screen" hidden>
+      <div class="case-heading">
+      <p class="eyebrow">Case 04</p>
+        <h2>The Seed Stitch Run</h2>
+        <button id="four-back" class="case-back" type="button">Back to Case List</button>
+      </div>
+      <ol class="steps" aria-label="Case progress">
+        <li data-four-phase="inspect">Examine Evidence</li>
+        <li data-four-phase="diagnose">Identify the Mistake</li>
+        <li data-four-phase="repair">Restore the Stitch</li>
+        <li data-four-phase="complete">Case Solved</li>
+      </ol>
+      <div id="four-diagnosis-heading" hidden>
+        <h3 tabindex="-1">Identify the Mistake</h3>
+      </div>
+      <div id="four-evidence-intro">
+        <h3 tabindex="-1">Identify the Pattern</h3>
+      </div>
+      <div class="workspace">
+        <div>
+          <div id="four-board" class="swatch-board">
+            <div id="four-art" class="art"></div>
+            <div id="four-targets" class="three-targets"></div>
+            <button id="four-drop-target" class="column-target" type="button" tabindex="-1" aria-label="Place hook at the highlighted target" hidden></button>
+            <svg id="four-drag-yarn" class="column-yarn" viewBox="0 0 520 290" aria-hidden="true" hidden><path d=""/></svg>
+            <div id="four-hook" class="column-hook" role="button" tabindex="0" aria-label="Select crochet hook" aria-pressed="false" hidden data-crochet-hook>
+            </div>
+          </div>
+          <p class="caption">Front view of the fabric. The needle is at the top.</p>
+        </div>
+        <div class="card">
+          <section data-four-panel="inspect">
+            <h4>Detective’s Notebook</h4>
+            <p id="four-clue-progress" class="clue-progress">0 of 2 steps completed</p>
+            <div id="four-pattern-choice">
+              <h4>Which pattern is this?</h4>
+              <p>Compare the intact fabric with the three front-view charts. Select the matching pattern.</p>
+              <p class="pattern-note">The damaged area may differ from every chart. Look at the intact stitches to find the intended pattern.</p>
+              <p class="caption">V = knit appearance · • = purl appearance</p>
+              <div id="four-pattern-options" class="pattern-options"></div>
+            </div>
+            <p id="four-find-loop" tabindex="-1" hidden>Find the loose loop at the bottom of the ladder. Select its column on the swatch.</p>
+          </section>
+          <section data-four-panel="diagnose" hidden>
+            <p>Which mistake best explains the evidence?</p>
+            <div class="stack choices">
+              <button data-four-answer="dropped" type="button">Dropped stitch</button>
+              <button data-four-answer="mismatch" type="button">Knit/purl mismatch</button>
+              <button data-four-answer="extra" type="button">Accidental yarn over</button>
+            </div>
+          </section>
+          <section id="four-repair-panel" class="repair-panel" data-four-panel="repair" hidden>
+            <div class="repair-heading">
+              <h3 tabindex="-1">Restore the Stitch</h3>
+              <button data-controls="four" type="button">Control Settings</button>
+            </div>
+            <p id="four-instruction" class="repair-instruction"></p>
+            <p id="four-progress" class="caption"></p>
+            <div class="actions repair-actions"><button type="button" data-repair-demo="four-repair-panel">Slow Repair Demo</button></div>
+            <div id="four-orient" class="stack repair-actions" hidden>
+              <button data-four-orientation="knit" type="button">Knit appearance · V</button>
+              <button data-four-orientation="purl" type="button">Purl appearance · bump</button>
+            </div>
+          </section>
+          <section data-four-panel="complete" hidden>
+            <div class="solved-celebration" aria-hidden="true"><span class="solved-stamp">Case Solved</span><svg class="solved-yarn" viewBox="0 0 150 42"><path d="M 3 28 C 28 3 38 43 57 23 C 75 4 91 4 89 22 C 87 40 66 30 77 18 C 91 3 112 33 147 13"/></svg></div>
+            <h3 tabindex="-1">Case Closed</h3>
+            <p>The alternating knit and purl appearances are restored.</p>
+            <div class="actions"><button id="four-replay" type="button">Replay Case</button> <button id="four-home" type="button">Choose Another Case</button></div>
+          </section>
+          <p id="four-feedback" role="status" class="feedback-message"></p>
+          <div id="four-help" class="case-help"></div>
+          <section id="four-chart" class="seed-chart" aria-label="Seed stitch chart" hidden>
+            <h4>Seed Stitch Chart</h4>
+            <p class="caption">Front view · V = knit appearance, • = purl appearance. Rows count upward from the bottom.</p>
+            <table id="four-chart-table"><caption class="sr-only">Seed stitch appearances by row and column</caption></table>
+          </section>
+        </div>
+      </div>
+      <div id="four-evidence-actions" class="actions">
+        <button id="four-diagnose" class="primary" type="button" disabled>Identify the Mistake</button>
       </div>
     </section>
   </main>
@@ -388,14 +584,9 @@
   <dialog id="control-guide" aria-labelledby="control-title">
     <h2 id="control-title">Control Settings</h2>
     <h3>Mouse or touch</h3>
-    <ol>
-      <li>Drag the hook tip into the loose loop and release.</li>
-      <li>Move the hook to the lowest strand and release to catch it.</li>
-      <li>Drag the strand through the held loop.</li>
-      <li>Repeat upward, then return the loop to the needle.</li>
-    </ol>
+    <p id="control-pointer"></p>
     <h3>Keyboard</h3>
-    <p>Use Tab or Shift+Tab to focus the hook. Press Enter or Space to select it, then select the focused target. Repeat for each catch and pull.</p>
+    <p id="control-keyboard"></p>
     <p>Press Esc or choose Back to Game to close this panel.</p>
     <button id="close-controls" class="primary" type="button">Back to Game</button>
   </dialog>
