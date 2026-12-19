@@ -24,7 +24,9 @@ For **The Seed Stitch Run**, compare stockinette, garter, and seed stitch charts
 - `game-ui.js` contains shared navigation, progress, help, control settings, and hook interactions.
 - `knit-art.js` draws shared knit and purl stitches, yarn strands, and initializes the crochet hook artwork.
 - `style.css` controls layout, colors, the swatch drawings, and the brief stitch animation.
-- `script.js` contains the case data, game state, drawing functions, event listeners, and repair rules.
+- `case-one.js` contains Case 1’s state, swatch drawing, and repair rules.
+- `repair-demo.js` controls the shared repair close-up.
+- `stitch-guide.js` controls the Stitch Guide.
 - `case-two.js` contains the second case's state, swatch drawing, and slide and slack interactions.
 - `case-three.js` contains the third case's selectable swatch, unraveling steps, and row-by-row orientation choices.
 - `case-four.js` contains the seed stitch chart, patterned swatch, and repair interactions.
@@ -55,3 +57,7 @@ Use `case-heading`, `swatch-board`, `evidence-card`, `case-help`, and `feedback-
 Stitch shading and twist marks are shared through the drawing helpers and `style.css`. The crochet hook artwork is defined once in the `crochet-hook-art` template in `index.html`.
 
 Cases 1, 3, and 4 share the held-loop settling motion and the same playable repair close-up. The case files still determine the stitch order and appearance.
+
+## Code organization
+
+Each case owns its game state and knitting rules. `game-ui.js` supplies shared navigation, help, and column controls. `knit-art.js` draws the yarn and stitches. `repair-demo.js` owns the close-up player, and `stitch-guide.js` owns the guide. The scripts load in dependency order from `index.html`.
