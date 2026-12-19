@@ -1,6 +1,5 @@
 // The chart and swatch share a front-view seed stitch pattern.
 const fourX = (column) => 92 + column * 84;
-const fourY = (row) => 48 + row * 46;
 const fourAppearance = (row, column) => (row + column) % 2 === 0 ? "knit" : "purl";
 
 function newFourState() {
@@ -100,7 +99,7 @@ function drawFourSwatch() {
   for (let row = 0; row < 5; row++) {
     for (let column = 0; column < 5; column++) {
       const x = fourX(column);
-      const y = fourY(row);
+      const y = columnRowY(row);
       const missing = column === 2 && row < 3 && row < 3 - fourState.rebuilt;
       fabric += missing
         ? yarnCord(`M ${x - 22} ${y + 8} Q ${x} ${y - 1} ${x + 22} ${y + 8}`)
@@ -114,8 +113,8 @@ function drawFourSwatch() {
     loops += yarnCord(`M ${x - 12} 30 Q ${x - 18} 7 ${x} 7 Q ${x + 18} 7 ${x + 12} 30`);
   }
   if (!returned) {
-    const y = fourY(3 - fourState.rebuilt) - 8;
-    fabric += '<g class="four-held"><g class="loop-motion">' + yarnCord(`M 260 ${y + 15} Q 244 ${y - 3} 251 ${y - 12} Q 260 ${y - 20} 269 ${y - 12} Q 276 ${y - 3} 260 ${y + 15}`) + '</g></g>';
+    const y = columnRowY(3 - fourState.rebuilt) - 8;
+    fabric += drawColumnHeldLoop(y);
   }
   byId("four-art").innerHTML = '<svg viewBox="0 0 520 290" role="img" aria-label="Front view of seed stitch swatch">'
     + '<rect width="520" height="290" rx="8" fill="#e9dfca"/>'
@@ -125,15 +124,15 @@ function drawFourSwatch() {
 
 function fourHomePoint() {
   if (fourState.repair === "secure") return { x: 405, y: 242 };
-  if (fourState.repair === "pull") return { x: 260, y: fourY(2 - fourState.rebuilt) + 8 };
-  return { x: 260, y: fourY(3 - fourState.rebuilt) - 8 };
+  if (fourState.repair === "pull") return { x: boardCenterX, y: columnRowY(2 - fourState.rebuilt) + 8 };
+  return { x: boardCenterX, y: columnRowY(3 - fourState.rebuilt) - 8 };
 }
 
 function fourTargetPoint() {
   switch (fourState.repair) {
-    case "secure": return { x: 260, y: fourY(3) - 8 };
-    case "catch": return { x: 260, y: fourY(2 - fourState.rebuilt) + 8 };
-    case "pull": return { x: 260, y: fourY(3 - fourState.rebuilt) - 8 };
+    case "secure": return { x: boardCenterX, y: columnRowY(3) - 8 };
+    case "catch": return { x: boardCenterX, y: columnRowY(2 - fourState.rebuilt) + 8 };
+    case "pull": return { x: boardCenterX, y: columnRowY(3 - fourState.rebuilt) - 8 };
     case "return": return { x: 310, y: 22 };
     default: return null;
   }
@@ -145,32 +144,24 @@ function fourMiss(message) {
 }
 
 function drawFourDragYarn(point) {
-  const yarn = byId("four-drag-yarn");
-  const visible = fourState.phase === "repair" && fourState.repair === "pull";
-  yarn.toggleAttribute("hidden", !visible);
-  if (!visible) return;
-  const y = fourY(2 - fourState.rebuilt) + 8;
-  yarn.querySelector("path").setAttribute("d", `M 238 ${y} Q 250 ${y - 8} ${point.x} ${point.y} Q 270 ${y - 8} 282 ${y}`);
+  const strandY = fourState.phase === "repair" && fourState.repair === "pull"
+    ? columnRowY(2 - fourState.rebuilt) + 8 : null;
+  drawColumnDragYarn("four-drag-yarn", point, strandY);
 }
 
 function renderFourHook() {
-  const hook = byId("four-hook");
-  const target = byId("four-drop-target");
-  const visible = fourState.phase === "repair";
-  hook.hidden = !visible;
-  target.hidden = !visible;
-  byId("four-drag-yarn").setAttribute("hidden", "");
-  if (!visible) return;
-  const home = fourHomePoint();
-  placeBoardPoint(hook, home);
-  placeBoardPoint(target, fourTargetPoint());
-  drawFourDragYarn(home);
-  hook.classList.toggle("four-hook-ready", fourState.repair !== "secure");
+  renderColumnHook({
+    hook: byId("four-hook"), target: byId("four-drop-target"),
+    yarn: byId("four-drag-yarn"), visible: fourState.phase === "repair",
+    homePoint: fourHomePoint, targetPoint: fourTargetPoint, preview: drawFourDragYarn,
+    ready: fourState.repair !== "secure",
+    waiting: fourState.repair === "catch" && !fourState.orientation
+  });
 }
 
 function renderFour() {
   setRepairLayout("case-four", fourState.phase);
-  setDiagnosisLayout("case-four", fourState.phase, "four-diagnosis-heading", "four-help");
+  setDiagnosisHeading("four-diagnosis-heading", fourState.phase);
   updateCaseBack("four-back", fourState.phase,
     fourState.patternIdentified ? "Pattern Identification" : "Case List");
   if (fourState.phase === "inspect" && fourState.patternIdentified) {
@@ -197,12 +188,12 @@ function renderFour() {
     for (let column = 0; column < 5; column++) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "three-target";
+      button.className = "stitch-target";
       const selected = fourState.located && column === 2;
       button.classList.toggle("selected", selected);
       button.setAttribute("aria-pressed", String(selected));
       button.disabled = fourState.located;
-      placeBoardPoint(button, { x: fourX(column), y: fourY(3) - 8 });
+      placeBoardPoint(button, { x: fourX(column), y: columnRowY(3) - 8 });
       button.setAttribute("aria-label", `Inspect loop in column ${column + 1}`);
       button.addEventListener("click", () => {
         if (column === 2) {
@@ -317,14 +308,11 @@ function advanceFourDrag() {
   }
   fourHelp.reset(fourState.phase);
   renderFour();
-  settleHeldLoop(".four-held .loop-motion", previousPoint, fourHomePoint());
-  if (pulled) playRepairDemo(firstPull ? 4400 : 1900, "four-repair-panel");
+  settleHeldLoop(".column-held .loop-motion", previousPoint, fourHomePoint());
+  if (pulled) playRepairDemo(firstPull ? repairDemoSlowDuration : repairDemoFastDuration, "four-repair-panel");
 }
 
 function fourHints(phase) {
-  if (phase === "inspect") return fourState.patternIdentified
-    ? ["Look for a loose loop below a ladder.", "Select the column containing the loose loop."]
-    : ["Compare intact stitches across and between rows.", "Look for the repeating arrangement in each chart."];
   if (phase === "diagnose") return ["Look at the loose loop and the strands above it.", "A loop has slipped out of the fabric."];
   if (phase !== "repair") return [];
   if (fourState.repair === "secure") return ["Secure the loose loop first.", "Drag the hook tip into the loop."];
@@ -335,13 +323,13 @@ function fourHints(phase) {
 const fourControls = attachHookControls({
   hook: byId("four-hook"), target: byId("four-drop-target"),
   board: byId("four-board"), art: byId("four-art"),
-  homePoint: fourHomePoint, targetPoint: fourTargetPoint, placeHook: placeBoardPoint,
+  homePoint: fourHomePoint, placeHook: placeBoardPoint,
   preview: drawFourDragYarn, restore: renderFourHook,
   canStart: () => fourState.phase === "repair" && (fourState.repair !== "catch" || Boolean(fourState.orientation)),
   onBlocked: () => fourMiss("Choose a stitch appearance from the chart first."),
   onSuccess: advanceFourDrag,
   onMiss: () => fourMiss("The hook returned to its starting position."),
-  draggingClass: "four-dragging", nearClass: "four-near-target"
+  draggingClass: "column-dragging", nearClass: "column-near-target"
 });
 
 drawFourChart();
